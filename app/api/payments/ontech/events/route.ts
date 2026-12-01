@@ -327,83 +327,110 @@ export async function POST(request: Request) {
 
   const paymentAmount = amountNgwee / 100
 
+  
   // --------------------------------------
-  // 10. PREVENT DUPLICATE PAYMENT ATTEMPTS
+  // 10. CREATE PAYMENT ATTEMPT ATOMICALLY
   // --------------------------------------
 
-  // One attempt per booking initially.
-  // We'll add verified retries later.
-  const reference = `ODINI-EVT-${booking.id}-1`
+  // This database function:
+  // - Locks the booking
+  // - Checks ownership
+  // - Requires confirmation
+  // - Validates the agreed total
+  // - Prevents duplicate payment attempts
+  // - Inserts a pending payment
 
   const {
-    data: existingPayments,
-    error: historyError,
-  } = await admin
-    .from("payments")
-    .select("id, status")
-    .eq("booking_id", booking.id)
-    .limit(1)
+    data: attempts,
+    error: attemptError,
+  } = await admin.rpc(
+    "create_ontech_event_payment_attempt",
+    {
+      p_booking_id: booking.id,
+      p_user_id: user.id,
+      p_phone: mobileNumber,
+    }
+  )
 
-  if (historyError) {
+  if (attemptError) {
+    const message = attemptError.message
+
+    if (message.includes("payment_attempt_exists")) {
+      return NextResponse.json(
+        {
+          error:
+            "A payment attempt already exists for this booking. Check its status before retrying.",
+        },
+        { status: 409 }
+      )
+    }
+
+    if (
+      message.includes("booking_not_confirmed") ||
+      message.includes("booking_already_paid")
+    ) {
+      return NextResponse.json(
+        {
+          error:
+            "This booking is not eligible for payment.",
+        },
+        { status: 409 }
+      )
+    }
+
+    console.error(
+      "Unable to create payment attempt:",
+      message
+    )
+
     return NextResponse.json(
       {
         error:
-          "Unable to check payment history.",
+          "Unable to prepare payment. Please try again later.",
       },
       { status: 500 }
     )
   }
 
-  if (existingPayments?.length) {
+  const attempt =
+    Array.isArray(attempts)
+      ? attempts[0]
+      : null
+
+  if (!attempt) {
     return NextResponse.json(
-      {
-        error:
-          "A payment attempt already exists. Check its outcome before trying again.",
-        paymentStatus: existingPayments[0].status,
-      },
-      { status: 409 }
+      { error: "Payment attempt was not created." },
+      { status: 500 }
     )
   }
 
-  // --------------------------------------
-  // 11. CREATE A PENDING PAYMENT
-  // --------------------------------------
+  const reference = attempt.payment_reference
+  const payment = { id: attempt.payment_id }
 
-  const {
-    data: payment,
-    error: insertError,
-  } = await admin
-    .from("payments")
-    .insert({
-      booking_id: booking.id,
-      provider: "ontech",
-      reference,
-      amount: paymentAmount,
-      currency: "ZMW",
-      phone: mobileNumber,
-      status: "pending",
-    })
-    .select("id")
-    .single()
-
-  if (insertError || !payment) {
-    // The unique reference prevents two
-    // simultaneous requests from using
-    // this same payment attempt.
+  // Verify the stored database values match
+  // what the server approved.
+  if (
+    typeof reference !== "string" ||
+    typeof payment.id !== "string" ||
+    attempt.payment_currency !== "ZMW" ||
+    Number(attempt.payment_amount) !== paymentAmount
+  ) {
     console.error(
-      "Payment insert failed:",
-      insertError?.message
+      "Payment attempt returned inconsistent data"
     )
 
+    // The attempt may already exist in Supabase.
+    // Do not contact Ontech or retry automatically.
     return NextResponse.json(
       {
         error:
-          "Unable to create payment attempt. Check its status before retrying.",
+          "Payment details require review. Do not retry yet.",
       },
-      { status: 409 }
+      { status: 500 }
     )
   }
 
+  
   // --------------------------------------
   // 12. CALL ONTECH COLLECTION API
   // --------------------------------------
@@ -448,6 +475,8 @@ export async function POST(request: Request) {
           updated_at: new Date().toISOString(),
         })
         .eq("id", payment.id)
+        .eq("status", "pending")
+        .is("provider_transaction_id", null)
 
       if (updateError) {
         console.error(

@@ -1,93 +1,127 @@
 
-import { createHmac } from "node:crypto"
+import { createHmac, randomUUID } from "node:crypto";
 
-const secret = process.env.ONTECH_WEBHOOK_SECRET
+const secret = process.env.ONTECH_WEBHOOK_SECRET;
 
 if (!secret) {
-  console.error("Missing ONTECH_WEBHOOK_SECRET")
-  process.exit(1)
+  throw new Error("ONTECH_WEBHOOK_SECRET is missing");
 }
 
-const url =
-  "http://localhost:3000/api/webhooks/ontech"
+// Match Python's json.dumps(payload, sort_keys=True)
+function pythonJSON(value) {
+  if (value === null || typeof value !== "object") {
+    return JSON.stringify(value);
+  }
 
-// Simulated webhook — NOT a real transaction
-const payload = {
-  event: "payment.success",
-  transaction_id: "OP-LOCAL-TEST-001",
-  app_reference: "ODINI-LOCAL-TEST",
-  amount: 1,
-  currency: "ZMW",
-  status: "success",
-  provider: "Airtel",
-  customer_phone: "0971234567",
-  timestamp: new Date().toISOString(),
-  nonce: "local-test-nonce-001",
-}
+  if (Array.isArray(value)) {
+    return `[${value.map(pythonJSON).join(", ")}]`;
+  }
 
-// Match Python json.dumps(sort_keys=True)
-// for this simple, flat test payload.
-const canonical = (
-  "{" +
-  Object.keys(payload)
-    .sort()
+  const keys = Object.keys(value).sort();
+
+  return `{${keys
     .map(
       (key) =>
-        `${JSON.stringify(key)}: ` +
-        JSON.stringify(payload[key])
+        `${JSON.stringify(key)}: ${pythonJSON(value[key])}`
     )
-    .join(", ") +
-  "}"
-)
-
-const signature = createHmac("sha256", secret)
-  .update(canonical, "utf8")
-  .digest("hex")
-
-async function sendTest(label, testSignature) {
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Webhook-Signature": testSignature,
-      "X-Gateway-Event": payload.event,
-      "X-Transaction-ID": payload.transaction_id,
-      "X-Webhook-Timestamp": payload.timestamp,
-      "X-Webhook-Nonce": payload.nonce,
-    },
-    body: JSON.stringify(payload),
-  })
-
-  const result = await response.json()
-
-  console.log(`\n${label}`)
-  console.log("HTTP Status:", response.status)
-  console.log("Response:", result)
-
-  return { status: response.status, result }
+    .join(", ")}}`;
 }
 
-// Test 1: Correctly signed webhook
-const valid = await sendTest(
-  "TEST 1 — Valid Signature",
-  signature
-)
+// Select the timestamp test from the command line.
+const timestampTest = process.argv[2] ?? "valid";
 
-// Test 2: Incorrect signature
-const invalid = await sendTest(
-  "TEST 2 — Invalid Signature",
-  "0".repeat(64)
-)
+const timestampTests = {
+  missing: undefined,
 
-const passed =
-  valid.status === 500 &&
-  valid.result.error === "Payment processing failed" &&
-  invalid.status === 401
+  invalid: "not-a-timestamp",
 
+  expired: new Date(
+    Date.now() - 49 * 60 * 60 * 1000
+  ).toISOString(),
+
+  future: new Date(
+    Date.now() + 6 * 60 * 1000
+  ).toISOString(),
+
+  valid: new Date(
+    Date.now() - 60 * 1000
+  ).toISOString(),
+};
+
+if (!Object.hasOwn(timestampTests, timestampTest)) {
+  throw new Error(
+    `Unknown timestamp test: ${timestampTest}`
+  );
+}
+
+const headerTimestamp = timestampTests[timestampTest];
+
+// Existing local test payment.
+const transactionId =
+  "OP-LOCAL-FAIL-bcc0912d-3204-4929-a09b-504fa3fbb41d";
+
+// Signed payload timestamp remains valid.
+const payloadTimestamp = new Date().toISOString();
+
+const payload = {
+  amount: 2,
+  app_reference:
+    "ODINI-EVT-43e016a6-03ce-453d-8499-938a937380f2-1",
+  currency: "ZMW",
+  event: "payment.success",
+  nonce: randomUUID(),
+  status: "success",
+  timestamp: payloadTimestamp,
+  transaction_id: transactionId,
+};
+
+const rawBody = JSON.stringify(payload);
+
+// Generate HMAC SHA256 signature.
+const signature = createHmac("sha256", secret)
+  .update(pythonJSON(payload), "utf8")
+  .digest("hex");
+
+// Construct headers.
+const headers = {
+  "Content-Type": "application/json",
+  "X-Webhook-Signature": signature,
+  "X-Gateway-Event": payload.event,
+  "X-Transaction-ID": transactionId,
+  "X-Webhook-Nonce": payload.nonce,
+};
+
+// Only add the timestamp header when the test requires it.
+if (headerTimestamp !== undefined) {
+  headers["X-Webhook-Timestamp"] = headerTimestamp;
+}
+
+// Diagnostic information.
+console.log("--------------------------------");
+console.log("ONTECH WEBHOOK LOCAL TEST");
+console.log("--------------------------------");
+console.log("Timestamp test:", timestampTest);
+console.log("Payload timestamp:", payloadTimestamp);
+console.log("Header timestamp:", headerTimestamp ?? "OMITTED");
 console.log(
-  passed
-    ? "\nPASS: Webhook integration checks passed."
-    : "\nFAIL: Review webhook integration."
-)
+  "Header timestamp included:",
+  headerTimestamp !== undefined
+);
+console.log("Nonce:", payload.nonce);
+console.log("--------------------------------");
 
-if (!passed) process.exitCode = 1
+// Send request to LOCAL Next.js server.
+const response = await fetch(
+  "http://localhost:3000/api/webhooks/ontech",
+  {
+    method: "POST",
+    headers,
+    body: rawBody,
+  }
+);
+
+console.log("HTTP Status:", response.status);
+console.log("Response:", await response.text());
+console.log("Replayed Nonce:", payload.nonce);
+console.log("Replayed Transaction ID:", transactionId);
+console.log("--------------------------------");

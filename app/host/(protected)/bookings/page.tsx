@@ -93,6 +93,7 @@ export default async function HostBookingsPage({
       status,
       payment_status,
       payment_method,
+      total_amount,
       check_in,
       check_out,
       nights,

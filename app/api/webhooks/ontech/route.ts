@@ -279,13 +279,18 @@ export async function POST(request: Request) {
   // -------------------------------------
 
   const signedTime = parseTimestamp(timestamp)
-  const headerTime = request.headers.get(
+
+  const headerTimestamp = request.headers.get(
     "x-webhook-timestamp"
   )
 
+  const headerTime = headerTimestamp
+    ? parseTimestamp(headerTimestamp)
+    : Number.NaN
+
   if (
-    !headerTime ||
-    !Number.isFinite(parseTimestamp(headerTime)) ||
+    !headerTimestamp ||
+    !Number.isFinite(headerTime) ||
     !Number.isFinite(signedTime)
   ) {
     return NextResponse.json(
@@ -296,29 +301,31 @@ export async function POST(request: Request) {
 
   const now = Date.now()
 
-  // Temporary 48-hour window to allow delayed
-  // delivery; nonce uniqueness blocks reprocessing.
-  // Confirm Ontech's retry and timezone rules
-  // before production.
+  // Temporary 48-hour window to allow delayed delivery.
+  // Confirm Ontech's retry and timestamp rules before production.
+  const isTimestampOutOfRange = (time: number) =>
+    time > now + 5 * 60 * 1000 ||
+    time < now - 48 * 60 * 60 * 1000
+
   if (
-    signedTime > now + 5 * 60 * 1000 ||
-    signedTime < now - 48 * 60 * 60 * 1000
+    isTimestampOutOfRange(signedTime) ||
+    isTimestampOutOfRange(headerTime)
   ) {
     return NextResponse.json(
       { error: "Webhook timestamp out of range" },
       { status: 401 }
     )
   }
-
   // -------------------------------------
   // 4. ACCEPT ONLY SUPPORTED EVENTS
   // -------------------------------------
 
   const supported = [
-    "payment.success",
-    "payment.completed",
-    "payment.failed",
-  ]
+  "payment.success",
+  "payment.completed",
+  "payment.failed",
+  "payment.reversed",
+]
 
   if (!supported.includes(event)) {
     // Reversals/refunds require separate processing.
@@ -399,26 +406,64 @@ export async function POST(request: Request) {
     }
   )
 
-  if (error) {
+ 
+if (error) {
+  const errorText = [
+    error.message,
+    error.details,
+    error.hint,
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase()
+
+  // Detect reuse of an existing nonce with different event details.
+  if (
+    errorText.includes("webhook_nonce_reuse_mismatch")
+  ) {
     console.error(
-      "Ontech payment processing failed:",
-      error.message
+      "Ontech webhook security conflict: nonce reused with different event details.",
+      {
+        reference: app_reference,
+        event,
+        transactionId: transaction_id,
+      }
     )
 
-    // Failure is not acknowledged.
-    // The gateway may retry delivery.
     return NextResponse.json(
-      { error: "Payment processing failed" },
-      { status: 500 }
+      { error: "Webhook nonce conflict" },
+      { status: 409 }
     )
   }
 
-  if (data === "payment_received_requires_review") {
+  // Handle all other database processing errors.
+  console.error(
+    "Ontech payment processing failed:",
+    error.message
+  )
+
+  return NextResponse.json(
+    { error: "Payment processing failed" },
+    { status: 500 }
+  )
+}
+
+
+  const reviewResults = new Set([
+    "payment_received_requires_review",
+    "payment_received_after_refund_requires_review",
+    "reversal_received_after_refund_requires_review",
+  ])
+
+  if (
+    typeof data === "string" &&
+    reviewResults.has(data)
+  ) {
     console.error(
-      "Ontech payment received for a booking requiring review"
+      "Ontech financial event requires manual review:",
+      data
     )
   }
-
   return NextResponse.json({
     ok: true,
     result: data,

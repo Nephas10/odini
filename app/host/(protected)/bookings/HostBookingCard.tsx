@@ -8,11 +8,13 @@ import {
   BedDouble,
   CalendarDays,
   Check,
+  CheckCircle2,
   CircleDollarSign,
   Clock3,
   Compass,
   MessageCircle,
   Phone,
+  ShieldCheck,
   Ticket,
   UserRound,
   Wallet,
@@ -30,6 +32,11 @@ export type HostBooking = {
   status: string
   payment_status: string | null
   payment_method: string | null
+
+  // Agreed amount saved when booking was created.
+  // Supabase numeric may be returned as a string.
+  total_amount?: number | string | null
+
   check_in: string | null
   check_out: string | null
   nights: number | null
@@ -39,6 +46,7 @@ export type HostBooking = {
   customer_name: string | null
   customer_phone: string | null
   created_at: string
+
   listing: {
     title: string
     listing_type: string
@@ -80,7 +88,6 @@ function dateTime(iso: string) {
   })
 }
 
-// Keep existing Zambia WhatsApp number handling.
 function waNumber(phone: string | null) {
   if (!phone) return null
 
@@ -95,7 +102,15 @@ function waNumber(phone: string | null) {
     : null
 }
 
-// Preserve the current pricing and booking summary.
+function formatMoney(amount: number | null) {
+  if (amount === null) return "Price unavailable"
+
+  return `K${amount.toLocaleString("en-ZM", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`
+}
+
 function summary(b: HostBooking) {
   const price = b.listing?.price ?? null
   const type = b.listing?.listing_type
@@ -116,13 +131,30 @@ function summary(b: HostBooking) {
           b.guests === 1 ? "guest" : "guests"
         }`,
       ],
-      total: price !== null
-        ? price * nights
-        : null,
+      total:
+        price !== null
+          ? price * nights
+          : null,
     }
   }
 
   if (type === "event") {
+    // Events use the agreed total saved at
+    // booking creation, not the current ticket price.
+    const savedTotal = b.total_amount
+
+    const parsedTotal =
+      savedTotal != null
+        ? Number(savedTotal)
+        : null
+
+    const total =
+      parsedTotal !== null &&
+      Number.isFinite(parsedTotal) &&
+      parsedTotal >= 0
+        ? parsedTotal
+        : null
+
     return {
       lines: [
         ...(b.booking_date
@@ -132,9 +164,7 @@ function summary(b: HostBooking) {
           b.quantity === 1 ? "ticket" : "tickets"
         }`,
       ],
-      total: price !== null
-        ? price * b.quantity
-        : null,
+      total,
     }
   }
 
@@ -149,9 +179,10 @@ function summary(b: HostBooking) {
         people === 1 ? "person" : "people"
       }`,
     ],
-    total: price !== null
-      ? price * people
-      : null,
+    total:
+      price !== null
+        ? price * people
+        : null,
   }
 }
 
@@ -174,11 +205,16 @@ export default function HostBookingCard({
   const isCancelled =
     booking.status === "cancelled"
 
+  const isConfirmed =
+    booking.status === "confirmed"
+
   const isPaid =
     booking.payment_status === "paid"
 
   const listingType =
     booking.listing?.listing_type ?? "listing"
+
+  const isEvent = listingType === "event"
 
   const CategoryIcon =
     CATEGORY_ICONS[
@@ -192,14 +228,52 @@ export default function HostBookingCard({
         ? "Mobile money"
         : "Not specified"
 
+  // Event payments are gateway-managed.
+  // Other listing types keep manual marking.
+  const canManuallyMarkPaid =
+    !isEvent && !isCancelled && !isPaid
+
+  const paymentLabel = isPaid
+    ? "Paid"
+    : booking.payment_status === "refunded"
+      ? "Refunded"
+      : booking.payment_status === "failed"
+        ? "Payment failed"
+        : isEvent && booking.status === "pending"
+          ? "Awaiting confirmation"
+          : isEvent && isCancelled
+            ? "Not paid"
+            : isEvent
+              ? "Awaiting payment"
+              : "Not paid yet"
+
+  const paymentBadgeStyle = isPaid
+    ? "bg-emerald-50 text-emerald-700"
+    : booking.payment_status === "failed"
+      ? "bg-red-50 text-red-700"
+      : booking.payment_status === "refunded"
+        ? "bg-blue-50 text-blue-700"
+        : isEvent
+          ? "bg-amber-50 text-amber-800"
+          : "bg-gray-100 text-gray-600"
+
   function run(action: HostBookingAction) {
-    if (
-      action === "cancel" &&
-      !window.confirm(
-        "Cancel this booking? Remember to inform the guest on WhatsApp."
+    // Prevent accidental manual payment marking
+    // even if future UI changes expose the action.
+    if (action === "mark_paid" && isEvent) {
+      setError(
+        "Event payments are verified automatically through Ontech."
       )
-    ) {
       return
+    }
+
+    if (action === "cancel") {
+      const message =
+        isEvent && isPaid
+          ? "Cancel this paid event booking? This action does NOT issue an Ontech refund. Any refund must be handled separately."
+          : "Cancel this booking? Remember to inform the guest on WhatsApp."
+
+      if (!window.confirm(message)) return
     }
 
     setError("")
@@ -218,7 +292,6 @@ export default function HostBookingCard({
           return
         }
 
-        // Refresh booking data and dashboard counts.
         router.refresh()
       } catch {
         setError(
@@ -268,25 +341,24 @@ export default function HostBookingCard({
           >
             <span
               className={`h-1.5 w-1.5 rounded-full ${
-                booking.status === "confirmed"
+                isConfirmed
                   ? "bg-emerald-500"
-                  : booking.status === "cancelled"
+                  : isCancelled
                     ? "bg-red-500"
                     : "bg-amber-500"
               }`}
             />
+
             {booking.status}
           </span>
 
-          {!isCancelled && (
+          {(!isCancelled || isEvent) && (
             <span
               className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${
-                isPaid
-                  ? "bg-emerald-50 text-emerald-700"
-                  : "bg-gray-100 text-gray-600"
+                paymentBadgeStyle
               }`}
             >
-              {isPaid ? "Paid" : "Not paid yet"}
+              {paymentLabel}
             </span>
           )}
         </div>
@@ -299,7 +371,8 @@ export default function HostBookingCard({
 
       {/* BOOKING DETAILS */}
       <div className="grid gap-6 px-5 py-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_300px]">
-        {/* LEFT: LISTING & RESERVATION */}
+
+        {/* LEFT: RESERVATION */}
         <div className="min-w-0">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F7EDEF] text-[#7A1F2B]">
@@ -365,6 +438,7 @@ export default function HostBookingCard({
               size={15}
               className="shrink-0"
             />
+
             {booking.customer_phone ??
               "No phone provided"}
           </p>
@@ -372,18 +446,78 @@ export default function HostBookingCard({
           <div className="mt-5 border-t border-gray-200 pt-4">
             <div className="flex items-center gap-2 text-xs text-gray-500">
               <Wallet size={15} />
+
               Payment method: {paymentMethod}
             </div>
 
             <p className="mt-4 text-[10px] font-bold uppercase tracking-wider text-gray-400">
-              Estimated Total
+              {isEvent
+                ? "Agreed Booking Total"
+                : "Estimated Total"}
             </p>
 
             <p className="mt-1 text-2xl font-bold tracking-tight text-[#7A1F2B]">
-              {total !== null
-                ? `K${total.toLocaleString("en-ZM")}`
-                : "Price on request"}
+              {formatMoney(total)}
             </p>
+
+            {/* EVENT PAYMENT INFORMATION */}
+            {isEvent && (
+              <div className="mt-5 rounded-xl border border-[#7A1F2B]/10 bg-white p-4">
+                <div className="flex items-start gap-3">
+                  {isPaid ? (
+                    <CheckCircle2
+                      size={20}
+                      className="mt-0.5 shrink-0 text-emerald-600"
+                    />
+                  ) : (
+                    <ShieldCheck
+                      size={20}
+                      className="mt-0.5 shrink-0 text-[#7A1F2B]"
+                    />
+                  )}
+
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-[#3D0F15]">
+                      Event Payment
+                    </p>
+
+                    <p className="mt-1 text-xs font-semibold text-gray-700">
+                      {paymentLabel}
+                    </p>
+
+                    <p className="mt-2 text-xs leading-5 text-gray-500">
+                      {isPaid
+                        ? "Payment has been recorded for this booking."
+                        : booking.payment_status === "refunded"
+                          ? "This booking is recorded as refunded."
+                          : booking.payment_status === "failed"
+                            ? "The payment attempt failed. Its outcome must be reviewed before retrying."
+                            : isCancelled
+                              ? "This booking has been cancelled."
+                              : isConfirmed
+                                ? "The guest can pay once Ontech checkout is enabled. Status will update after verification."
+                                : "Payment will become available after the host confirms this booking."}
+                    </p>
+                  </div>
+                </div>
+
+                {total === null && (
+                  <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                    This booking has no saved total.
+                    Review its agreed price before
+                    requesting payment.
+                  </p>
+                )}
+
+                {isPaid && isCancelled && (
+                  <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                    The booking is cancelled but
+                    payment is recorded. Check whether
+                    a refund is required.
+                  </p>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -412,7 +546,9 @@ export default function HostBookingCard({
           </button>
         )}
 
-        {!isCancelled && !isPaid && (
+        {/* Manual payment marking is only
+            available for non-event bookings. */}
+        {canManuallyMarkPaid && (
           <button
             type="button"
             onClick={() => run("mark_paid")}
