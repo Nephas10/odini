@@ -147,10 +147,10 @@ export default async function PublicListingPage({
       : "On request"
 
   return (
-    <main className="min-h-screen bg-[#121012] text-white">
+    <main className="min-h-screen bg-black text-white">
 
       {/* Public navigation */}
-      <header className="border-b border-white/10 bg-[#121012]">
+      <header className="border-b border-white/10 bg-black">
 
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
 
@@ -207,7 +207,7 @@ export default async function PublicListingPage({
         {/* Listing header */}
         <div className="mt-8">
 
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#e8365d]/20 bg-[#e8365d]/10 px-4 py-2 text-xs font-semibold text-[#FF8CA5]">
+          <span className={`${LISTING_TYPE_BADGE_CLASS} inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold`}>
 
             <CategoryIcon size={15} />
 
@@ -231,7 +231,7 @@ export default async function PublicListingPage({
         </div>
 
         {/* Listing image */}
-        <div className="mt-8 overflow-hidden rounded-3xl border border-white/10 bg-[#242024]">
+        <div className="mt-8 overflow-hidden rounded-3xl border border-white/10 bg-black">
 
           {listing.image_url ? (
             <img
@@ -240,7 +240,7 @@ export default async function PublicListingPage({
               className="h-72 w-full object-cover sm:h-[420px]"
             />
           ) : (
-            <div className="flex h-72 flex-col items-center justify-center gap-4 bg-gradient-to-br from-[#392029] to-[#1C1A1D] sm:h-[420px]">
+            <div className="flex h-72 flex-col items-center justify-center gap-4 bg-gradient-to-br from-[#392029] to-black sm:h-[420px]">
 
               <Compass
                 size={42}
@@ -271,7 +271,7 @@ export default async function PublicListingPage({
             </p>
 
             {/* Booking information */}
-            <div className="mt-10 flex items-start gap-4 rounded-2xl border border-white/10 bg-[#1C1A1D] p-5">
+            <div className="mt-10 flex items-start gap-4 rounded-2xl border border-white/10 bg-black p-5">
 
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e8365d]/10">
                 <CalendarDays
@@ -323,7 +323,7 @@ export default async function PublicListingPage({
           {/* Booking card */}
           <aside className="lg:sticky lg:top-24">
 
-            <div className="rounded-3xl border border-white/10 bg-[#1C1A1D] p-6 shadow-xl shadow-black/10">
+            <div className="rounded-3xl border border-white/10 bg-black p-6 shadow-xl shadow-black/10">
 
               <p className="text-sm text-white/50">
                 Listed price

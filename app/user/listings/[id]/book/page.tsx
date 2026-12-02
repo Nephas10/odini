@@ -31,7 +31,7 @@ export default async function BookingPage({ params }: Props) {
 
   if (!result.success || !result.listing) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#121012] text-white px-6">
+      <main className="flex min-h-screen items-center justify-center bg-black text-white px-6">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-white">Listing not found</h1>
           <Link
@@ -51,14 +51,14 @@ export default async function BookingPage({ params }: Props) {
     listing.price !== null ? `K${listing.price.toLocaleString("en-ZM")}` : "Price on request"
 
   return (
-    <main className="min-h-screen bg-[#121012] text-white">
+    <main className="min-h-screen bg-black text-white">
       <div className="mx-auto max-w-5xl px-6 py-10">
         {/* Back to listing */}
         <Link
           href={`/user/listings/${listing.id}`}
           className="inline-flex items-center gap-2 text-sm font-medium text-[#FF8CA5] hover:underline"
         >
-          <ArrowLeft size={16} />
+          <ArrowLeft size={16} className="text-white" />
           Back to listing
         </Link>
 
@@ -68,7 +68,7 @@ export default async function BookingPage({ params }: Props) {
 
         <div className="mt-8 grid gap-8 lg:grid-cols-5">
           {/* Left: the form */}
-          <section className="rounded-2xl border border-white/10 bg-[#1C1A1D] p-6 shadow-sm lg:col-span-3">
+          <section className="rounded-2xl border border-white/10 bg-black p-6 shadow-sm lg:col-span-3">
             {/* Booking forms go here: StayBookingForm, EventBookingForm, ActivityBookingForm */}
             {listing.listing_type === "stay" ? (
               <StayBookingForm
@@ -99,8 +99,8 @@ export default async function BookingPage({ params }: Props) {
 
           {/* Right: what they're booking */}
           <aside className="lg:col-span-2">
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#1C1A1D] shadow-sm lg:sticky lg:top-20">
-              <div className="h-40 bg-[#242024]">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-black shadow-sm lg:sticky lg:top-20">
+              <div className="h-40 bg-black">
                 {listing.image_url && (
                   <img
                     src={listing.image_url}
@@ -118,7 +118,7 @@ export default async function BookingPage({ params }: Props) {
 
                 {listing.location && (
                   <p className="mt-1 flex items-center gap-1.5 text-sm text-white/50">
-                    <MapPin size={14} />
+                    <MapPin size={14} className="text-white/90" />
                     {listing.location}
                   </p>
                 )}

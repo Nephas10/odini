@@ -29,7 +29,7 @@ import { loginAction } from "../action"
 
 // Reusable input styling
 const inputClass =
-  "w-full rounded-xl border bg-[#242024] px-4 py-3.5 pl-11 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-[#e8365d] focus:ring-2 focus:ring-[#e8365d]/15"
+  "w-full rounded-xl border bg-black px-4 py-3.5 pl-11 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-[#e8365d] focus:ring-2 focus:ring-[#e8365d]/15"
 
 // Only allow internal destinations used by authenticated
 // guest and host pages.
@@ -150,7 +150,7 @@ function LoginForm() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#121012] px-4 py-12 text-white sm:px-6">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-black px-4 py-12 text-white sm:px-6">
 
       {/* Background decoration */}
       <div className="pointer-events-none absolute -left-40 -top-40 h-[450px] w-[450px] rounded-full bg-[#7A1F2B]/25 blur-[110px]" />
@@ -200,7 +200,7 @@ function LoginForm() {
         </div>
 
         {/* Login card */}
-        <div className="overflow-hidden rounded-[26px] border border-white/10 bg-[#1C1A1D] p-6 shadow-2xl shadow-black/20 sm:p-8">
+        <div className="overflow-hidden rounded-[26px] border border-white/10 bg-black p-6 shadow-2xl shadow-black/20 sm:p-8">
 
           {/* Card header */}
           <div className="mb-8">
@@ -475,7 +475,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center bg-[#121012] text-white/60">
+        <main className="flex min-h-screen items-center justify-center bg-black text-white/60">
           Loading login...
         </main>
       }

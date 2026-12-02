@@ -75,7 +75,7 @@ export default async function DashboardPage() {
   return (
     <main className="min-h-screen bg-black">
       {/* Welcome band */}
-      <section className="bg-[#0f0f0f]">
+      <section className="bg-black">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
           <p className="text-sm font-semibold uppercase tracking-wider text-white/80">
             Welcome back
@@ -95,7 +95,7 @@ export default async function DashboardPage() {
             { label: "Confirmed", value: confirmedBookings },
             { label: "Waiting for host", value: pendingBookings },
           ].map((stat) => (
-            <div key={stat.label} className="rounded-2xl bg-[#0f0f0f] p-6 shadow-md ring-1 ring-inset ring-white/15">
+            <div key={stat.label} className="rounded-2xl bg-black p-6 shadow-md ring-1 ring-inset ring-white/15">
               <p className="text-sm text-white/70">{stat.label}</p>
               <p className="mt-2 text-3xl font-bold text-white">{stat.value}</p>
             </div>
@@ -105,7 +105,7 @@ export default async function DashboardPage() {
         {/* Host on ODINI */}
         <Link
           href={isHost ? "/host" : "/host/become"}
-          className="group mt-8 flex flex-col gap-4 rounded-2xl border border-white/15 bg-[#141414] p-6 text-white shadow-sm transition hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8365d] sm:flex-row sm:items-center"
+          className="group mt-8 flex flex-col gap-4 rounded-2xl border border-white/15 bg-black p-6 text-white shadow-sm transition hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8365d] sm:flex-row sm:items-center"
         >
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#e8365d]/15 text-[#e8365d]">
             <Store size={24} />
@@ -153,7 +153,7 @@ export default async function DashboardPage() {
               <Link
                 key={href}
                 href={href}
-                className="group rounded-2xl bg-[#0f0f0f] p-6 shadow-sm ring-1 ring-inset ring-white/15 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8365d]"
+                className="group rounded-2xl bg-black p-6 shadow-sm ring-1 ring-inset ring-white/15 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8365d]"
               >
                 <Icon size={22} className="text-[#e8365d]" />
                 <h3 className="mt-3 text-lg font-semibold text-white group-hover:text-white">
@@ -183,7 +183,7 @@ export default async function DashboardPage() {
           </div>
 
           {recentBookings.length === 0 ? (
-            <div className="mt-4 rounded-2xl border border-dashed border-white/15 bg-[#141414] p-8 text-center">
+            <div className="mt-4 rounded-2xl border border-dashed border-white/15 bg-black p-8 text-center">
               <h3 className="font-semibold text-white">No bookings yet</h3>
               <p className="mt-2 text-sm text-white/70">
                 Start exploring and book your first experience.
@@ -204,7 +204,7 @@ export default async function DashboardPage() {
                 return (
                   <div
                     key={booking.id}
-                    className="flex flex-col gap-4 rounded-2xl bg-[#0f0f0f] p-5 shadow-sm ring-1 ring-inset ring-white/15 sm:flex-row sm:items-center"
+                    className="flex flex-col gap-4 rounded-2xl bg-black p-5 shadow-sm ring-1 ring-inset ring-white/15 sm:flex-row sm:items-center"
                   >
                     {/* Image */}
                     {listing?.image_url ? (
@@ -214,7 +214,7 @@ export default async function DashboardPage() {
                         className="h-20 w-full rounded-xl object-cover sm:w-24"
                       />
                     ) : (
-                      <div className="flex h-20 w-full items-center justify-center rounded-xl bg-[#1a1a1a] text-xs text-white/70 sm:w-24">
+                      <div className="flex h-20 w-full items-center justify-center rounded-xl bg-black text-xs text-white/70 sm:w-24">
                         No photo
                       </div>
                     )}

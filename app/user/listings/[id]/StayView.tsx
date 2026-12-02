@@ -28,9 +28,9 @@ export default function StayView({ listing }: Props) {
       : "Price on request"
 
   return (
-    <div className="grid gap-10 lg:grid-cols-3">
+    <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
       {/* Left: details */}
-      <div className="space-y-8 lg:col-span-2">
+      <div className="min-w-0 space-y-6 lg:col-span-2">
 
         {/* Photo gallery */}
         <ListingPhotoGallery

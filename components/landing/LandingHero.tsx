@@ -40,7 +40,7 @@ export default function LandingHero({
   isLoggedIn,
 }: Props) {
   return (
-    <section className="relative isolate overflow-hidden bg-[#121012] text-white">
+    <section className="relative isolate overflow-hidden bg-black text-white">
 
       {/* Background gradients */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(122,31,43,0.35),transparent_55%)]" />
@@ -211,7 +211,7 @@ export default function LandingHero({
             {/* Footer link */}
             <Link
               href="/explore"
-              className="group mt-5 flex items-center justify-between rounded-xl border border-white/10 bg-[#1C181B] px-4 py-4 text-sm font-semibold text-white transition hover:border-[#e8365d]/40 hover:bg-[#e8365d]/10"
+              className="group mt-5 flex items-center justify-between rounded-xl border border-white/10 bg-black px-4 py-4 text-sm font-semibold text-white transition hover:border-[#e8365d]/40 hover:bg-[#e8365d]/10"
             >
               Explore all experiences
 

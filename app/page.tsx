@@ -180,7 +180,7 @@ export default async function Home() {
       </section>
 
       {/* Final discovery CTA */}
-      <section className="relative overflow-hidden bg-[#121012] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <section className="relative overflow-hidden bg-black px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
 
         {/* Background glow */}
         <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-[#7A1F2B]/20 blur-[100px]" />

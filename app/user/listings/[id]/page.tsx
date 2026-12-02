@@ -20,8 +20,8 @@ export default async function ListingDetailsPage({ params }: Props) {
   const listing = result.listing
 
   return (
-    <main className="min-h-screen bg-[#121012] text-white">
-      <div className="mx-auto max-w-6xl px-6 py-10">
+    <main className="min-h-screen bg-black text-white">
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
         {listing.listing_type === "stay" && <StayView listing={listing} />}
         {listing.listing_type === "event" && <EventView listing={listing} />}
         {listing.listing_type === "activity" && <ActivityView listing={listing} />}
@@ -32,7 +32,7 @@ export default async function ListingDetailsPage({ params }: Props) {
 
 function ListingNotFound() {
   return (
-    <main className="min-h-screen bg-[#121012] text-white">
+    <main className="min-h-screen bg-black text-white">
       <div className="mx-auto flex min-h-[70vh] max-w-2xl items-center justify-center px-6">
         <div className="w-full rounded-2xl bg-white/5 p-8 text-center">
           <h1 className="text-2xl font-bold text-white">Listing not found</h1>

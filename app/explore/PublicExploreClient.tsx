@@ -310,7 +310,7 @@ export default function PublicExploreClient({
     terms.length > 0 || activeFilterCount > 0
 
   return (
-    <main className="min-h-screen bg-[#121012] text-white">
+    <main className="min-h-screen bg-black text-white">
 
       {/* Public navbar */}
       <header className="sticky top-0 z-50 bg-black">
@@ -367,7 +367,7 @@ export default function PublicExploreClient({
       </header>
 
       {/* Hero: just the label and the search */}
-      <section className="relative z-40 border-b border-white/10 bg-gradient-to-b from-black via-[#2B1720] to-[#121012]">
+      <section className="relative z-40 border-b border-white/10 bg-gradient-to-b from-black via-[#2B1720] to-black">
 
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
 
@@ -387,7 +387,7 @@ export default function PublicExploreClient({
               className="flex items-center gap-3"
             >
               {/* The bar: input | filters */}
-              <div className="flex h-13 min-w-0 flex-1 items-center rounded-full border border-white/15 bg-[#242024] transition focus-within:border-white/40 focus-within:shadow-[0_0_0_0.2px_rgb(255_255_255/0.4)]">
+              <div className="flex h-13 min-w-0 flex-1 items-center rounded-full border border-white/15 bg-black transition focus-within:border-white/40 focus-within:shadow-[0_0_0_0.2px_rgb(255_255_255/0.4)]">
                 <div className="relative min-w-0 flex-1">
                   <input
                     type="search"
@@ -454,7 +454,7 @@ export default function PublicExploreClient({
             {filtersOpen && (
               <div
                 id="explore-filters"
-                className="absolute left-0 right-0 top-full mt-3 rounded-2xl border border-white/10 bg-[#1C1A1D] p-5 shadow-2xl shadow-black/50"
+                className="absolute left-0 right-0 top-full mt-3 rounded-2xl border border-white/10 bg-black p-5 shadow-2xl shadow-black/50"
               >
                 {/* Category */}
                 <p className="text-xs font-semibold uppercase tracking-wide text-white/45">
@@ -474,7 +474,7 @@ export default function PublicExploreClient({
                         className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
                           selected
                             ? "bg-[#e8365d] text-white"
-                            : "border border-white/10 bg-[#242024] text-white/65 hover:border-white/25 hover:text-white"
+                            : "border border-white/10 bg-black text-white/65 hover:border-white/25 hover:text-white"
                         }`}
                       >
                         {item.label}
@@ -498,7 +498,7 @@ export default function PublicExploreClient({
                         type="button"
                         onClick={() => setLocation(place)}
                         aria-pressed={selected}
-                        className={`rounded-full border bg-[#242024] px-4 py-2 text-sm font-semibold transition ${
+                        className={`rounded-full border bg-black px-4 py-2 text-sm font-semibold transition ${
                           selected
                             ? "border-white/40 text-white shadow-[0_0_0_0.2px_rgb(255_255_255/0.4)]"
                             : "border-white/10 text-white/65 hover:border-white/25 hover:text-white"
@@ -565,7 +565,7 @@ export default function PublicExploreClient({
         {hasError ? (
           <div
             role="alert"
-            className="mt-8 rounded-2xl border border-red-500/20 bg-[#1C1A1D] p-10 text-center"
+            className="mt-8 rounded-2xl border border-red-500/20 bg-black p-10 text-center"
           >
             <h3 className="font-semibold">
               Unable to load experiences
@@ -577,7 +577,7 @@ export default function PublicExploreClient({
           </div>
         ) : filteredListings.length === 0 ? (
           /* Empty state */
-          <div className="mt-8 rounded-3xl border border-dashed border-white/15 bg-[#1C1A1D] px-6 py-14 text-center">
+          <div className="mt-8 rounded-3xl border border-dashed border-white/15 bg-black px-6 py-14 text-center">
 
             <CalendarDays
               size={36}
@@ -625,7 +625,7 @@ export default function PublicExploreClient({
         {!isLoggedIn &&
           hasMoreListings &&
           !hasError && (
-            <div className="mt-14 overflow-hidden rounded-3xl border border-[#e8365d]/20 bg-gradient-to-br from-[#351923] via-[#24181E] to-[#1C1A1D] px-6 py-12 text-center sm:px-10">
+            <div className="mt-14 overflow-hidden rounded-3xl border border-[#e8365d]/20 bg-gradient-to-br from-[#351923] via-[#24181E] to-black px-6 py-12 text-center sm:px-10">
 
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e8365d]/15">
                 <Sparkles
@@ -677,7 +677,7 @@ export default function PublicExploreClient({
           )}
 
         {/* Host CTA */}
-        <div className="mt-14 rounded-3xl border border-white/10 bg-[#1C1A1D] px-6 py-10 text-center sm:px-10">
+        <div className="mt-14 rounded-3xl border border-white/10 bg-black px-6 py-10 text-center sm:px-10">
 
           <h2 className="text-2xl font-bold">
             Have an experience to share?

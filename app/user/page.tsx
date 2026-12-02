@@ -81,7 +81,7 @@ export default async function UserPage() {
         ) : (
           <section
             role="alert"
-            className="rounded-2xl border border-white/20 bg-[#141414] p-8"
+            className="rounded-2xl border border-white/20 bg-black p-8"
           >
             <h2 className="text-lg font-semibold text-white">
               Unable to load listings

@@ -8,6 +8,7 @@ import {
   MapPin,
   Mountain,
 } from "lucide-react"
+import { LISTING_TYPE_BADGE_CLASS } from "@/components/listings/listingTypeBadge"
 
 export type ListingPreview = {
   id: string
@@ -28,26 +29,18 @@ const CATEGORY_CONFIG = {
   stay: {
     label: "Stay",
     icon: BedDouble,
-    color: "text-[#FF9AAF]",
-    background: "bg-[#e8365d]/15",
   },
   event: {
     label: "Event",
     icon: CalendarDays,
-    color: "text-[#E8BD70]",
-    background: "bg-[#D4A64A]/15",
   },
   activity: {
     label: "Activity",
     icon: Mountain,
-    color: "text-[#80D5B3]",
-    background: "bg-emerald-500/15",
   },
   service: {
     label: "Service",
     icon: Compass,
-    color: "text-[#A5B4FC]",
-    background: "bg-indigo-500/15",
   },
 }
 
@@ -73,7 +66,7 @@ export default function ListingPreviewCard({
     <Link
       href={`/listing/${listing.id}`}
       aria-label={`View details for ${listing.title}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#302A2E] bg-[#1C1A1D] shadow-md shadow-black/5 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#e8365d]/50 hover:shadow-xl hover:shadow-[#7A1F2B]/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8365d]"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#302A2E] bg-black shadow-md shadow-black/5 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#e8365d]/50 hover:shadow-xl hover:shadow-[#7A1F2B]/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8365d]"
     >
       {/* Listing image */}
       <div className="relative h-56 shrink-0 overflow-hidden bg-[#30262B] sm:h-60">
@@ -86,7 +79,7 @@ export default function ListingPreviewCard({
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#392029] to-[#1C1A1D]">
+          <div className="flex h-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#392029] to-black">
             <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
               <Compass
                 size={28}
@@ -105,20 +98,11 @@ export default function ListingPreviewCard({
 
         {/* Category badge */}
         <div
-          className={`absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-2 backdrop-blur-md ${
-            category?.background ?? "bg-black/65"
-          }`}
+          className={`${LISTING_TYPE_BADGE_CLASS} absolute left-4 top-4 inline-flex items-center gap-2 px-3 py-2 backdrop-blur-md`}
         >
-          <Icon
-            size={15}
-            className={category?.color ?? "text-white"}
-          />
+          <Icon size={15} />
 
-          <span
-            className={`text-xs font-bold ${
-              category?.color ?? "text-white"
-            }`}
-          >
+          <span className="text-xs font-bold">
             {category?.label ?? listing.listing_type}
           </span>
         </div>

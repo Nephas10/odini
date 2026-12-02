@@ -104,7 +104,7 @@ export default async function NotificationsPage() {
         {error ? (
           <div
             role="alert"
-            className="rounded-2xl border border-red-500/30 bg-[#141414] p-8"
+            className="rounded-2xl border border-red-500/30 bg-black p-8"
           >
             <h2 className="font-semibold">
               Unable to load notifications
@@ -117,7 +117,7 @@ export default async function NotificationsPage() {
         ) : notifications.length === 0 ? (
 
           /* Empty state */
-          <div className="rounded-2xl border border-dashed border-white/20 bg-[#111111] px-6 py-16 text-center">
+          <div className="rounded-2xl border border-dashed border-white/20 bg-black px-6 py-16 text-center">
 
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#e8365d]/10">
               <BellOff
@@ -172,7 +172,7 @@ export default async function NotificationsPage() {
                     key={notification.id}
                     className={`rounded-2xl border p-5 transition ${
                       notification.is_read
-                        ? "border-white/10 bg-[#111111]"
+                        ? "border-white/10 bg-black"
                         : "border-[#e8365d]/30 bg-[#1b1115]"
                     }`}
                   >
