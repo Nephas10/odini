@@ -5,6 +5,7 @@ import { Bookmark, MapPin, ArrowRight } from "lucide-react"
 
 import { createClient } from "@/lib/supabase/server"
 import SaveListingButton from "@/components/saved/SaveListingButton"
+import { LISTING_TYPE_BADGE_CLASS } from "@/components/listings/listingTypeBadge"
 
 const PRICE_UNIT: Record<string, string> = {
   stay: "/ night",
@@ -107,7 +108,7 @@ export default async function SavedListingsPage() {
         {error ? (
           <div
             role="alert"
-            className="rounded-2xl border border-red-500/30 bg-[#141414] p-8"
+            className="rounded-2xl border border-red-500/30 bg-black p-8"
           >
             <h2 className="font-semibold text-white">
               Unable to load saved listings
@@ -120,7 +121,7 @@ export default async function SavedListingsPage() {
         ) : listings.length === 0 ? (
 
           /* Empty state */
-          <div className="rounded-2xl border border-dashed border-white/20 bg-[#111111] px-6 py-16 text-center">
+          <div className="rounded-2xl border border-dashed border-white/20 bg-black px-6 py-16 text-center">
 
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#e8365d]/10">
               <Bookmark
@@ -175,7 +176,7 @@ export default async function SavedListingsPage() {
               {listings.map((listing) => (
                 <article
                   key={listing.id}
-                  className="relative min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-[#111111] transition hover:border-white/20"
+                  className="relative min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-black transition hover:border-white/20"
                 >
 
                   {/* Clickable listing */}
@@ -185,7 +186,7 @@ export default async function SavedListingsPage() {
                   >
 
                     {/* Image */}
-                    <div className="relative h-56 overflow-hidden bg-[#1a1a1a]">
+                    <div className="relative h-56 overflow-hidden bg-black">
 
                       {listing.image_url ? (
                         <img
@@ -201,7 +202,7 @@ export default async function SavedListingsPage() {
                       )}
 
                       {/* Category */}
-                      <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-black/80 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+                      <span className={`${LISTING_TYPE_BADGE_CLASS} absolute left-3 top-3 px-3 py-1 text-xs font-semibold uppercase tracking-wider`}>
                         {listing.listing_type}
                       </span>
 

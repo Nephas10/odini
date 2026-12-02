@@ -58,7 +58,7 @@ const HOST_LINKS = [
 
 export default function LandingFooter() {
   return (
-    <footer className="relative overflow-hidden bg-[#121012] text-white">
+    <footer className="relative overflow-hidden bg-black text-white">
 
       {/* Decorative glow */}
       <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#7A1F2B]/15 blur-[100px]" />

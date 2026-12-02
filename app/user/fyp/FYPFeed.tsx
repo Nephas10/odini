@@ -62,7 +62,7 @@ export default function FYPFeed({ listings }: Props) {
       </div>
 
       {/* Position counter */}
-      <div className="pointer-events-none absolute right-[calc(1rem+env(safe-area-inset-right,0px))] top-4 rounded-full bg-black/40 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+      <div className="pointer-events-none absolute left-[calc(1rem+env(safe-area-inset-left,0px))] top-4 rounded-full bg-black/40 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
         {current + 1} / {listings.length}
       </div>
 

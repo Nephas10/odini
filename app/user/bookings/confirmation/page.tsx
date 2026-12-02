@@ -76,11 +76,11 @@ export default async function BookingConfirmation({
   const isActivity = listingType === "activity"
 
   return (
-    <main className="min-h-screen bg-[#121012] text-white px-4 py-10">
+    <main className="min-h-screen bg-black text-white px-4 py-10">
       <div className="mx-auto max-w-3xl">
 
         {/* Success message */}
-        <div className="rounded-2xl border border-white/10 bg-[#1C1A1D] p-8 text-center shadow-sm">
+        <div className="rounded-2xl border border-white/10 bg-black p-8 text-center shadow-sm">
 
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-500/15">
             <span className="text-3xl text-green-400">
@@ -116,7 +116,7 @@ export default async function BookingConfirmation({
         </div>
 
         {/* Booking details */}
-        <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-[#1C1A1D] shadow-sm">
+        <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-black shadow-sm">
 
           {/* Listing image */}
           {listing?.image_url && (
@@ -154,7 +154,7 @@ export default async function BookingConfirmation({
             {isStay && (
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
 
-                <div className="rounded-xl bg-[#242024] p-4">
+                <div className="rounded-xl bg-black p-4">
                   <p className="text-sm text-white/50">
                     Check-in
                   </p>
@@ -163,7 +163,7 @@ export default async function BookingConfirmation({
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[#242024] p-4">
+                <div className="rounded-xl bg-black p-4">
                   <p className="text-sm text-white/50">
                     Check-out
                   </p>
@@ -172,7 +172,7 @@ export default async function BookingConfirmation({
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[#242024] p-4">
+                <div className="rounded-xl bg-black p-4">
                   <p className="text-sm text-white/50">
                     Nights
                   </p>
@@ -181,7 +181,7 @@ export default async function BookingConfirmation({
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[#242024] p-4">
+                <div className="rounded-xl bg-black p-4">
                   <p className="text-sm text-white/50">
                     Guests
                   </p>
@@ -195,7 +195,7 @@ export default async function BookingConfirmation({
 
             {/* Event details */}
             {isEvent && (
-              <div className="mt-6 rounded-xl bg-[#242024] p-4">
+              <div className="mt-6 rounded-xl bg-black p-4">
                 <p className="text-sm text-white/50">
                   Attendees
                 </p>
@@ -211,7 +211,7 @@ export default async function BookingConfirmation({
 
             {/* Activity details */}
             {isActivity && (
-              <div className="mt-6 rounded-xl bg-[#242024] p-4">
+              <div className="mt-6 rounded-xl bg-black p-4">
                 <p className="text-sm text-white/50">
                   Participants
                 </p>
@@ -229,7 +229,7 @@ export default async function BookingConfirmation({
         </div>
 
         {/* Customer information */}
-        <div className="mt-6 rounded-2xl border border-white/10 bg-[#1C1A1D] p-6 shadow-sm">
+        <div className="mt-6 rounded-2xl border border-white/10 bg-black p-6 shadow-sm">
 
           <h2 className="text-lg font-bold text-white">
             Customer Information
@@ -271,7 +271,7 @@ export default async function BookingConfirmation({
         </div>
 
         {/* Payment information */}
-        <div className="mt-6 rounded-2xl border border-white/10 bg-[#1C1A1D] p-6 shadow-sm">
+        <div className="mt-6 rounded-2xl border border-white/10 bg-black p-6 shadow-sm">
 
           <h2 className="text-lg font-bold text-white">
             Payment

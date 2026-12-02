@@ -148,7 +148,7 @@ export default function EditProfileForm({
       {isEditing && (
         <form
           onSubmit={handleSubmit}
-          className="mt-6 space-y-5 rounded-2xl border border-white/10 bg-[#242024] p-5 sm:p-6"
+          className="mt-6 space-y-5 rounded-2xl border border-white/10 bg-black p-5 sm:p-6"
           noValidate
         >
 
@@ -173,7 +173,7 @@ export default function EditProfileForm({
                 setError("")
               }}
               placeholder="Enter your full name"
-              className="w-full rounded-xl border border-white/10 bg-[#1C1A1D] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-[#e8365d] focus:ring-2 focus:ring-[#e8365d]/15 disabled:opacity-60"
+              className="w-full rounded-xl border border-white/10 bg-black px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-[#e8365d] focus:ring-2 focus:ring-[#e8365d]/15 disabled:opacity-60"
             />
           </div>
 
@@ -197,7 +197,7 @@ export default function EditProfileForm({
                 setError("")
               }}
               placeholder="+260 97 123 4567"
-              className="w-full rounded-xl border border-white/10 bg-[#1C1A1D] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-[#e8365d] focus:ring-2 focus:ring-[#e8365d]/15 disabled:opacity-60"
+              className="w-full rounded-xl border border-white/10 bg-black px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-[#e8365d] focus:ring-2 focus:ring-[#e8365d]/15 disabled:opacity-60"
             />
 
             <p className="mt-2 text-xs text-white/35">
@@ -207,7 +207,7 @@ export default function EditProfileForm({
           </div>
 
           {/* Email explanation */}
-          <p className="rounded-xl border border-white/10 bg-[#1C1A1D] px-4 py-3 text-xs leading-6 text-white/45">
+          <p className="rounded-xl border border-white/10 bg-black px-4 py-3 text-xs leading-6 text-white/45">
             Your email address is managed through
             account authentication and cannot be
             changed in this form.

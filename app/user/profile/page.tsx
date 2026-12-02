@@ -46,8 +46,8 @@ export default async function ProfilePage() {
     )
 
     return (
-      <main className="min-h-screen bg-[#121012] px-4 py-12 text-white">
-        <div className="mx-auto max-w-4xl rounded-2xl border border-red-500/20 bg-[#1C1A1D] p-8">
+      <main className="min-h-screen bg-black px-4 py-12 text-white">
+        <div className="mx-auto max-w-4xl rounded-2xl border border-red-500/20 bg-black p-8">
           <h1 className="text-xl font-bold">
             Unable to load profile
           </h1>
@@ -74,7 +74,7 @@ export default async function ProfilePage() {
     "Not provided"
 
   return (
-    <main className="min-h-screen bg-[#121012] px-4 py-10 text-white sm:px-6 sm:py-14">
+    <main className="min-h-screen bg-black px-4 py-10 text-white sm:px-6 sm:py-14">
 
       <div className="mx-auto max-w-5xl">
 
@@ -97,7 +97,7 @@ export default async function ProfilePage() {
         </div>
 
         {/* Profile card */}
-        <section className="overflow-hidden rounded-3xl border border-white/10 bg-[#1C1A1D] shadow-xl shadow-black/10">
+        <section className="overflow-hidden rounded-3xl border border-white/10 bg-black shadow-xl shadow-black/10">
 
           {/* Profile banner */}
           <div className="relative h-28 overflow-hidden bg-gradient-to-r from-[#7A1F2B] via-[#52202F] to-[#2C1A23] sm:h-36">
@@ -123,7 +123,7 @@ export default async function ProfilePage() {
             />
 
             {/* Account badge */}
-            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-[#242024] px-4 py-2 text-xs font-semibold text-white/65">
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-black px-4 py-2 text-xs font-semibold text-white/65">
 
                 <ShieldCheck
                 size={15}
@@ -156,7 +156,7 @@ export default async function ProfilePage() {
               <div className="grid gap-4 sm:grid-cols-2">
 
                 {/* Full name */}
-                <div className="rounded-2xl border border-white/10 bg-[#242024] p-5">
+                <div className="rounded-2xl border border-white/10 bg-black p-5">
 
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/40">
                     <UserRound size={15} />
@@ -170,7 +170,7 @@ export default async function ProfilePage() {
                 </div>
 
                 {/* Email */}
-                <div className="rounded-2xl border border-white/10 bg-[#242024] p-5">
+                <div className="rounded-2xl border border-white/10 bg-black p-5">
 
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/40">
                     <Mail size={15} />
@@ -184,7 +184,7 @@ export default async function ProfilePage() {
                 </div>
 
                 {/* Phone */}
-                <div className="rounded-2xl border border-white/10 bg-[#242024] p-5">
+                <div className="rounded-2xl border border-white/10 bg-black p-5">
 
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/40">
                     <Phone size={15} />
@@ -198,7 +198,7 @@ export default async function ProfilePage() {
                 </div>
 
                 {/* Membership */}
-                <div className="rounded-2xl border border-white/10 bg-[#242024] p-5">
+                <div className="rounded-2xl border border-white/10 bg-black p-5">
 
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/40">
                     <ShieldCheck size={15} />
@@ -252,7 +252,7 @@ export default async function ProfilePage() {
             {/* Bookings
             <Link
               href="/user/bookings"
-              className="group flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#1C1A1D] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#e8365d]/40"
+              className="group flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black p-6 transition duration-300 hover:-translate-y-1 hover:border-[#e8365d]/40"
             >
 
               <div className="flex items-center gap-4">
@@ -285,7 +285,7 @@ export default async function ProfilePage() {
             {/* Saved */}
             <Link
               href="/user/saved"
-              className="group flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#1C1A1D] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#e8365d]/40"
+              className="group flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black p-6 transition duration-300 hover:-translate-y-1 hover:border-[#e8365d]/40"
             >
 
               <div className="flex items-center gap-4">

@@ -48,7 +48,7 @@ export default function StayBookingForm({ listingId, price, maxGuests, action }:
   if (state.reference) {
     return (
       <div className="py-6 text-center">
-        <CheckCircle2 size={48} className="mx-auto text-[#FF8CA5]" />
+        <CheckCircle2 size={48} className="mx-auto text-white" />
         <h2 className="mt-4 text-xl font-bold text-white">Booking request sent</h2>
         <p className="mt-2 text-sm text-white/50">Your booking reference is</p>
         <p className="mt-1 text-2xl font-bold tracking-wider text-[#FF8CA5]">
@@ -83,7 +83,7 @@ export default function StayBookingForm({ listingId, price, maxGuests, action }:
                 // Clear check-out if it's no longer after check-in
                 if (checkOut && e.target.value >= checkOut) setCheckOut("")
               }}
-              className="mt-1 w-full rounded-xl border border-white/15 bg-[#242024] px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
+              className="mt-1 w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
             />
           </label>
 
@@ -96,7 +96,7 @@ export default function StayBookingForm({ listingId, price, maxGuests, action }:
               min={checkIn || today}
               value={checkOut}
               onChange={(e) => setCheckOut(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-white/15 bg-[#242024] px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
+              className="mt-1 w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
             />
           </label>
         </div>
@@ -113,7 +113,7 @@ export default function StayBookingForm({ listingId, price, maxGuests, action }:
           max={maxGuests ?? undefined}
           value={guests}
           onChange={(e) => setGuests(Number(e.target.value))}
-          className="mt-1 w-full rounded-xl border border-white/15 bg-[#242024] px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
+          className="mt-1 w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
         />
         {maxGuests !== null && (
           <span className="mt-1 block text-xs text-white/50">Maximum {maxGuests} guests</span>
@@ -130,7 +130,7 @@ export default function StayBookingForm({ listingId, price, maxGuests, action }:
               type="text"
               name="customer_name"
               required
-              className="mt-1 w-full rounded-xl border border-white/15 bg-[#242024] px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
+              className="mt-1 w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
             />
           </label>
 
@@ -141,7 +141,7 @@ export default function StayBookingForm({ listingId, price, maxGuests, action }:
               name="customer_phone"
               required
               placeholder="+260 97 123 4567"
-              className="mt-1 w-full rounded-xl border border-white/15 bg-[#242024] px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
+              className="mt-1 w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
             />
           </label>
         </div>
@@ -153,7 +153,7 @@ export default function StayBookingForm({ listingId, price, maxGuests, action }:
         <select
           name="payment_method"
           defaultValue="mobile_money"
-          className="mt-1 w-full rounded-xl border border-white/15 bg-[#242024] px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
+          className="mt-1 w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
         >
           <option value="mobile_money">Mobile money</option>
           <option value="card">Card</option>
@@ -161,7 +161,7 @@ export default function StayBookingForm({ listingId, price, maxGuests, action }:
       </label>
 
       {/* Total */}
-      <div className="rounded-xl border border-white/10 bg-[#242024] p-4">
+      <div className="rounded-xl border border-white/10 bg-black p-4">
         <div className="flex items-center justify-between text-sm text-white/70">
           <span>
             {price !== null ? `K${price.toLocaleString("en-ZM")}` : "—"} × {nights}{" "}

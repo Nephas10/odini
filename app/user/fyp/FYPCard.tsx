@@ -3,17 +3,12 @@
 import { useState } from "react"
 import Link from "next/link"
 import { Bookmark, CalendarDays, MapPin, Share2, Sparkles } from "lucide-react"
+import { LISTING_TYPE_BADGE_CLASS } from "@/components/listings/listingTypeBadge"
 import type { RankedListing } from "./ranking"
 
 type Props = {
   listing: RankedListing
   isFirst?: boolean
-}
-
-const CATEGORY_BADGE_CLASS: Record<string, string> = {
-  stay: "border-blue-500/30 bg-blue-500/20 text-blue-400",
-  event: "border-[#e8365d]/30 bg-[#e8365d]/20 text-[#e8365d]",
-  activity: "border-emerald-500/30 bg-emerald-500/20 text-emerald-400",
 }
 
 const PRICE_UNIT: Record<string, string> = {
@@ -46,9 +41,6 @@ export default function FYPCard({ listing, isFirst = false }: Props) {
 
   const isEvent = listing.listing_type === "event"
   const isSoldOut = isEvent && listing.available_slots === 0
-  const categoryBadgeClass = Object.prototype.hasOwnProperty.call(CATEGORY_BADGE_CLASS, listing.listing_type)
-    ? CATEGORY_BADGE_CLASS[listing.listing_type]
-    : "border-white/30 bg-white/10 text-white"
   const listingUrl = `/user/listings/${listing.id}`
 
   async function handleShare() {
@@ -91,17 +83,14 @@ export default function FYPCard({ listing, isFirst = false }: Props) {
       {/* Full-width text; the details and actions reserve their own side-action lane. */}
       <div className="relative flex h-full min-w-0 flex-col overflow-y-auto pt-5 pb-[calc(2.5rem+env(safe-area-inset-bottom,0px))] pl-[max(1.25rem,env(safe-area-inset-left,0px))] pr-[max(1.25rem,env(safe-area-inset-right,0px))] md:pl-[max(2.5rem,env(safe-area-inset-left,0px))] md:pr-[max(2.5rem,env(safe-area-inset-right,0px))]">
         <div className="mt-auto w-full min-w-0 max-w-lg shrink-0 md:max-w-[27rem]">
-          {/* Type + reason */}
+          {/* Recommendation reason */}
           <div className="flex flex-col items-start gap-2">
-            <span className={`inline-flex items-center self-stretch rounded-full border px-2 py-0.5 text-[10px] font-normal [font-family:var(--odini-font-display,inherit)] uppercase tracking-widest ${categoryBadgeClass}`}>
-              {listing.listing_type}
-            </span>
             <span
               className={`inline-flex min-w-0 max-w-full items-start gap-1 rounded-full px-2 py-0.5 text-xs font-semibold break-words backdrop-blur-md ${
-                isSoldOut ? "border border-white/30 bg-black/60 text-white" : "border border-[#e8365d]/30 bg-black/60 text-white"
+                isSoldOut ? "border border-white/30 bg-black/60 text-white" : "bg-black/60 text-white"
               }`}
             >
-              {!isSoldOut && <Sparkles size={12} className="shrink-0 text-[#e8365d]" />}
+              {!isSoldOut && <Sparkles size={14} className="shrink-0 text-[#fcfbc2]" />}
               {listing.reason}
             </span>
           </div>
@@ -196,6 +185,12 @@ export default function FYPCard({ listing, isFirst = false }: Props) {
           </div>
         </div>
       </div>
+
+      <span
+        className={`${LISTING_TYPE_BADGE_CLASS} absolute top-4 right-[max(1.25rem,env(safe-area-inset-right,0px))] z-10 inline-flex items-center px-2 py-0.5 text-[10px] font-semibold [font-family:var(--odini-font-display,inherit)] uppercase tracking-widest`}
+      >
+        {listing.listing_type}
+      </span>
 
       {/* Decorative first-card hint, below the content and hidden from assistive technology. */}
       {isFirst && (

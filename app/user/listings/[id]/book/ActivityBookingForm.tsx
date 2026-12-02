@@ -36,7 +36,7 @@ export default function ActivityBookingForm({ listingId, price, maxParticipants,
   if (state.reference) {
     return (
       <div className="py-6 text-center">
-        <CheckCircle2 size={48} className="mx-auto text-[#FF8CA5]" />
+        <CheckCircle2 size={48} className="mx-auto text-white" />
         <h2 className="mt-4 text-xl font-bold text-white">Booking request sent</h2>
         <p className="mt-2 text-sm text-white/50">Your booking reference is</p>
         <p className="mt-1 text-2xl font-bold tracking-wider text-[#FF8CA5]">
@@ -64,7 +64,7 @@ export default function ActivityBookingForm({ listingId, price, maxParticipants,
           min={todayString()}
           value={date}
           onChange={(e) => setDate(e.target.value)}
-          className="mt-3 w-full rounded-xl border border-white/15 bg-[#242024] px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
+          className="mt-3 w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
         />
       </label>
 
@@ -77,7 +77,7 @@ export default function ActivityBookingForm({ listingId, price, maxParticipants,
             onClick={() => setPeople((p) => Math.max(1, p - 1))}
             disabled={people <= 1}
             aria-label="Remove a person"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-[#FF8CA5] transition hover:bg-white/10 disabled:opacity-40"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition hover:bg-white/10 disabled:opacity-40"
           >
             <Minus size={18} />
           </button>
@@ -89,7 +89,7 @@ export default function ActivityBookingForm({ listingId, price, maxParticipants,
             onClick={() => setPeople((p) => Math.min(maxPeople, p + 1))}
             disabled={people >= maxPeople}
             aria-label="Add a person"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-[#FF8CA5] transition hover:bg-white/10 disabled:opacity-40"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition hover:bg-white/10 disabled:opacity-40"
           >
             <Plus size={18} />
           </button>
@@ -109,7 +109,7 @@ export default function ActivityBookingForm({ listingId, price, maxParticipants,
               type="text"
               name="customer_name"
               required
-              className="mt-1 w-full rounded-xl border border-white/15 bg-[#242024] px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
+              className="mt-1 w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
             />
           </label>
 
@@ -120,7 +120,7 @@ export default function ActivityBookingForm({ listingId, price, maxParticipants,
               name="customer_phone"
               required
               placeholder="+260 97 123 4567"
-              className="mt-1 w-full rounded-xl border border-white/15 bg-[#242024] px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
+              className="mt-1 w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
             />
           </label>
         </div>
@@ -132,7 +132,7 @@ export default function ActivityBookingForm({ listingId, price, maxParticipants,
         <select
           name="payment_method"
           defaultValue="mobile_money"
-          className="mt-1 w-full rounded-xl border border-white/15 bg-[#242024] px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
+          className="mt-1 w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-white [color-scheme:dark] placeholder:text-white/30 focus:border-[#e8365d] focus:outline-none focus:ring-2 focus:ring-[#e8365d]/15"
         >
           <option value="mobile_money">Mobile money</option>
           <option value="card">Card</option>
@@ -140,7 +140,7 @@ export default function ActivityBookingForm({ listingId, price, maxParticipants,
       </label>
 
       {/* Total */}
-      <div className="rounded-xl border border-white/10 bg-[#242024] p-4">
+      <div className="rounded-xl border border-white/10 bg-black p-4">
         <div className="flex items-center justify-between text-sm text-white/70">
           <span>
             {price !== null ? `K${price.toLocaleString("en-ZM")}` : "—"} × {people}{" "}

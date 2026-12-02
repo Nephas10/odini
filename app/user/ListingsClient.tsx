@@ -18,6 +18,7 @@ import {
   SEARCH_PLACEHOLDERS,
 } from "@/lib/explore/quickSearch"
 import SaveListingButton from "@/components/saved/SaveListingButton"
+import { LISTING_TYPE_BADGE_CLASS } from "@/components/listings/listingTypeBadge"
 
 type Listing = {
   id: string
@@ -50,15 +51,9 @@ const PRICE_UNIT: Record<string, string> = {
   activity: "/ person",
 }
 
-const CATEGORY_BADGE_CLASS: Record<string, string> = {
-  stay: "border-blue-400/40 text-blue-300",
-  event: "border-[#e8365d]/40 text-rose-300",
-  activity: "border-emerald-400/40 text-emerald-300",
-}
-
 // The 0.2px shadow makes the 1px border 20% thicker without shifting layout.
 const inputClass =
-  "w-full min-w-0 border border-white/40 bg-white/5 px-4 text-sm text-white outline-none transition placeholder:text-white/60 focus:border-white/70 focus:bg-[#1a1a1a] focus:shadow-[0_0_0_0.2px_rgb(255_255_255/0.7)] [color-scheme:dark]"
+  "w-full min-w-0 border border-white/40 bg-white/5 px-4 text-sm text-white outline-none transition placeholder:text-white/60 focus:border-white/70 focus:bg-black focus:shadow-[0_0_0_0.2px_rgb(255_255_255/0.7)] [color-scheme:dark]"
 
 const focusClass =
   "focus-visible:ring-2 focus-visible:ring-[#e8365d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f0f0f]"
@@ -66,11 +61,11 @@ const focusClass =
 const pillClass = (selected: boolean) =>
   selected
     ? "rounded-full border border-[#e8365d] bg-[#e8365d] px-4 py-2 text-sm font-medium text-black shadow-sm"
-    : "rounded-full border border-white/40 bg-[#0f0f0f] px-4 py-2 text-sm font-medium text-white/80 transition hover:bg-white/10 hover:text-white"
+    : "rounded-full border border-white/40 bg-black px-4 py-2 text-sm font-medium text-white/80 transition hover:bg-white/10 hover:text-white"
 
 // Location pills brighten instead of turning pink
 const locationPillClass = (selected: boolean) =>
-  `rounded-full border bg-[#0f0f0f] px-4 py-2 text-sm font-medium outline-none transition focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f0f0f] ${
+  `rounded-full border bg-black px-4 py-2 text-sm font-medium outline-none transition focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f0f0f] ${
     selected
       ? "border-white/70 text-white shadow-[0_0_0_0.2px_rgb(255_255_255/0.7)]"
       : "border-white/40 text-white/80 hover:bg-white/10 hover:text-white"
@@ -242,7 +237,7 @@ export default function ListingsClient({
           className="flex items-center gap-3"
         >
           {/* The bar: input | filters */}
-          <div className="flex h-13 min-w-0 flex-1 items-center rounded-full border border-white/40 bg-white/5 transition focus-within:border-white/70 focus-within:bg-[#1a1a1a] focus-within:shadow-[0_0_0_0.2px_rgb(255_255_255/0.7)]">
+          <div className="flex h-13 min-w-0 flex-1 items-center rounded-full border border-white/40 bg-white/5 transition focus-within:border-white/70 focus-within:bg-black focus-within:shadow-[0_0_0_0.2px_rgb(255_255_255/0.7)]">
             <div className="relative min-w-0 flex-1">
               <input
                 type="text"
@@ -307,7 +302,7 @@ export default function ListingsClient({
         {filtersOpen && (
           <div
             id="explore-filters"
-            className="absolute left-0 right-0 top-full mt-3 max-h-[70vh] overflow-y-auto rounded-2xl border border-white/15 bg-[#0f0f0f] p-5 shadow-2xl shadow-black/70"
+            className="absolute left-0 right-0 top-full mt-3 max-h-[70vh] overflow-y-auto rounded-2xl border border-white/15 bg-black p-5 shadow-2xl shadow-black/70"
           >
             {/* Category */}
             <h2
@@ -521,7 +516,7 @@ export default function ListingsClient({
 
         {/* Empty state */}
         {filteredListings.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-white/30 bg-[#141414] p-12 text-center">
+          <div className="rounded-2xl border border-dashed border-white/30 bg-black p-12 text-center">
             <h3 className="text-lg font-semibold text-white">
               No listings found
             </h3>
@@ -550,10 +545,10 @@ export default function ListingsClient({
                 {/* Clickable listing card */}
                 <Link
                   href={`/user/listings/${listing.id}`}
-                  className={`group block min-w-0 overflow-hidden rounded-xl bg-[#0f0f0f] ${focusClass}`}
+                  className={`group block min-w-0 overflow-hidden rounded-xl bg-black ${focusClass}`}
                 >
                   {/* Image */}
-                  <div className="relative h-56 overflow-hidden rounded-xl bg-[#1a1a1a]">
+                  <div className="relative h-56 overflow-hidden rounded-xl bg-black">
                     {listing.image_url ? (
                       <img
                         src={listing.image_url}
@@ -569,14 +564,7 @@ export default function ListingsClient({
 
                     {/* Category badge */}
                     <span
-                      className={`absolute left-2.5 top-2.5 rounded-full border bg-[#0f0f0f] px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest ${
-                        Object.prototype.hasOwnProperty.call(
-                          CATEGORY_BADGE_CLASS,
-                          listing.listing_type
-                        )
-                          ? CATEGORY_BADGE_CLASS[listing.listing_type]
-                          : "border-white/40 text-white"
-                      }`}
+                      className={`${LISTING_TYPE_BADGE_CLASS} absolute left-2.5 top-2.5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest`}
                     >
                       {listing.listing_type}
                     </span>

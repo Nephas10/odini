@@ -183,13 +183,13 @@ function BookingCard({
     booking.payment_status === "paid"
 
   return (
-    <article className="rounded-2xl border border-white/10 bg-[#1C1A1D] p-4 shadow-sm sm:p-5">
+    <article className="rounded-2xl border border-white/10 bg-black p-4 shadow-sm sm:p-5">
 
       {/* Listing information */}
       <div className="flex gap-4">
 
         {/* Listing image */}
-        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-[#242024] sm:h-24 sm:w-32">
+        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-black sm:h-24 sm:w-32">
 
           {listing?.image_url ? (
             <img
@@ -260,7 +260,7 @@ function BookingCard({
       </div>
 
       {/* Booking details */}
-      <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 rounded-xl bg-[#242024] p-3 text-sm">
+      <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 rounded-xl bg-black p-3 text-sm">
 
         {/* Date */}
         <div className="col-span-2 flex items-start gap-2 sm:col-span-1">
@@ -456,7 +456,7 @@ export default async function MyBookingsPage({
   )
 
   return (
-    <main className="min-h-screen bg-[#121012] text-white">
+    <main className="min-h-screen bg-black text-white">
 
       {/* Page header */}
       <section>
@@ -500,7 +500,7 @@ export default async function MyBookingsPage({
                 className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${
                   active
                     ? "bg-[#e8365d] text-white"
-                    : "border border-white/10 bg-[#1C1A1D] text-white/60 hover:border-[#e8365d] hover:text-white"
+                    : "border border-white/10 bg-black text-white/60 hover:border-[#e8365d] hover:text-white"
                 }`}
               >
                 {t.label}
@@ -525,7 +525,7 @@ export default async function MyBookingsPage({
         {error ? (
           <div
             role="alert"
-            className="rounded-2xl border border-white/10 bg-[#1C1A1D] p-8 text-center text-sm text-red-400 shadow-sm"
+            className="rounded-2xl border border-white/10 bg-black p-8 text-center text-sm text-red-400 shadow-sm"
           >
             Unable to load your bookings.
             Please refresh the page and try again.
@@ -533,7 +533,7 @@ export default async function MyBookingsPage({
         ) : filteredBookings.length === 0 ? (
 
           /* Empty state */
-          <div className="rounded-2xl border border-dashed border-white/15 bg-[#1C1A1D] p-8 text-center">
+          <div className="rounded-2xl border border-dashed border-white/15 bg-black p-8 text-center">
 
             <CalendarDays
               size={36}
@@ -595,7 +595,7 @@ export default async function MyBookingsPage({
               </h2>
 
               {upcoming.length === 0 ? (
-                <p className="mt-3 rounded-2xl border border-white/10 bg-[#1C1A1D] p-5 text-sm text-white/50 shadow-sm">
+                <p className="mt-3 rounded-2xl border border-white/10 bg-black p-5 text-sm text-white/50 shadow-sm">
                   Nothing coming up.{" "}
 
                   <Link

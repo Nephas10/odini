@@ -32,7 +32,7 @@ import { signupAction } from "../action"
 import { createClient } from "@/lib/supabase/supabase"
 
 const inputClass =
-  "w-full rounded-xl border bg-[#242024] px-4 py-3.5 pl-11 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-[#e8365d] focus:ring-2 focus:ring-[#e8365d]/15"
+  "w-full rounded-xl border bg-black px-4 py-3.5 pl-11 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-[#e8365d] focus:ring-2 focus:ring-[#e8365d]/15"
 
 // Match the safe redirect behavior of the Login page
 function safeNext(value: string | null): string {
@@ -207,7 +207,7 @@ function SignUpForm() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#121012] px-4 py-12 text-white sm:px-6">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-black px-4 py-12 text-white sm:px-6">
 
       {/* Decorative background */}
       <div className="pointer-events-none absolute -left-40 -top-40 h-[450px] w-[450px] rounded-full bg-[#7A1F2B]/25 blur-[110px]" />
@@ -255,7 +255,7 @@ function SignUpForm() {
         </div>
 
         {/* Signup card */}
-        <div className="overflow-hidden rounded-[26px] border border-white/10 bg-[#1C1A1D] p-6 shadow-2xl shadow-black/20 sm:p-8">
+        <div className="overflow-hidden rounded-[26px] border border-white/10 bg-black p-6 shadow-2xl shadow-black/20 sm:p-8">
 
           {registrationComplete ? (
             /* Successful registration without a session */
@@ -672,7 +672,7 @@ export default function SignUp() {
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center bg-[#121012] text-white/60">
+        <main className="flex min-h-screen items-center justify-center bg-black text-white/60">
           Loading signup...
         </main>
       }

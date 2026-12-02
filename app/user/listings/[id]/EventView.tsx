@@ -70,9 +70,9 @@ export default function EventView({ listing }: Props) {
   const isSoldOut = spotsLeft === 0
 
   return (
-    <div className="grid gap-10 lg:grid-cols-3">
+    <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
       {/* Left: Event details */}
-      <div className="space-y-8 lg:col-span-2">
+      <div className="min-w-0 space-y-6 lg:col-span-2">
         {/* Event photo gallery */}
         <ListingPhotoGallery
           title={listing.title}
@@ -82,7 +82,7 @@ export default function EventView({ listing }: Props) {
         />
 
         {/* Title + location on the left, date block on the far right */}
-        <div className="flex items-start justify-between gap-5">
+        <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
               {listing.title}
