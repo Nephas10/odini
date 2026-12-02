@@ -4,6 +4,7 @@ import { redirect } from "next/navigation"
 import { Bookmark, MapPin, ArrowRight } from "lucide-react"
 
 import { createClient } from "@/lib/supabase/server"
+import { getCurrentUser } from "@/lib/supabase/auth"
 import SaveListingButton from "@/components/saved/SaveListingButton"
 import { LISTING_TYPE_BADGE_CLASS } from "@/components/listings/listingTypeBadge"
 
@@ -34,9 +35,7 @@ export default async function SavedListingsPage() {
   const supabase = await createClient()
 
   // 1. Get the authenticated user
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await getCurrentUser()
 
   if (!user) {
     redirect("/auth/login?next=/user/saved")
