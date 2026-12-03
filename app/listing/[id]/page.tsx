@@ -1,7 +1,7 @@
 
 import Link from "next/link"
 import { notFound } from "next/navigation"
-
+import { LISTING_TYPE_BADGE_CLASS } from "@/components/listings/listingTypeBadge"
 import {
   ArrowLeft,
   ArrowRight,
