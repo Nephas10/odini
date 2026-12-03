@@ -30,17 +30,23 @@ export default function ListingPhotoGallery({
   )
 
   const imagesKey = images.join("|")
+
   const [activeSelection, setActiveSelection] = useState({
     imagesKey,
     index: 0,
   })
+
   const activeIndex =
-    activeSelection.imagesKey === imagesKey ? activeSelection.index : 0
+    activeSelection.imagesKey === imagesKey
+      ? activeSelection.index
+      : 0
+
   const touchStartX = useRef<number | null>(null)
   const thumbnailListRef = useRef<HTMLDivElement | null>(null)
 
   const nextPhoto = () => {
     if (images.length < 2) return
+
     setActiveSelection((current) => {
       const currentIndex =
         current.imagesKey === imagesKey ? current.index : 0
@@ -54,6 +60,7 @@ export default function ListingPhotoGallery({
 
   const previousPhoto = () => {
     if (images.length < 2) return
+
     setActiveSelection((current) => {
       const currentIndex =
         current.imagesKey === imagesKey ? current.index : 0
@@ -83,12 +90,15 @@ export default function ListingPhotoGallery({
   const activePhoto = images[activeIndex] ?? images[0]
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex w-full min-w-0 max-w-full flex-col gap-2">
+
       {/* Main photo */}
       <div
-        className="group relative aspect-[4/3] max-h-[50vh] overflow-hidden rounded-2xl bg-black sm:aspect-video sm:max-h-96"
+        className="group relative aspect-[4/3] max-h-[50vh] w-full min-w-0 overflow-hidden rounded-2xl bg-black sm:aspect-video sm:max-h-96"
+        style={{ touchAction: "pan-y" }}
         onTouchStart={(event) => {
-          touchStartX.current = event.touches[0]?.clientX ?? null
+          touchStartX.current =
+            event.touches[0]?.clientX ?? null
         }}
         onTouchEnd={(event) => {
           const endX = event.changedTouches[0]?.clientX
@@ -105,7 +115,8 @@ export default function ListingPhotoGallery({
           <img
             src={activePhoto}
             alt={`${title} - photo ${activeIndex + 1}`}
-            className="h-full w-full object-cover"
+            draggable={false}
+            className="block h-full w-full object-cover"
           />
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-3 text-white/40">
@@ -152,8 +163,13 @@ export default function ListingPhotoGallery({
         )}
       </div>
 
+      {/* Thumbnail navigation */}
       {images.length > 1 && (
-        <div role="group" aria-label="Photo thumbnails" className="flex min-w-0 items-center gap-2">
+        <div
+          role="group"
+          aria-label="Photo thumbnails"
+          className="flex w-full min-w-0 max-w-full items-center gap-2"
+        >
           {images.length > 5 && (
             <button
               type="button"
@@ -172,28 +188,33 @@ export default function ListingPhotoGallery({
 
           <div
             ref={thumbnailListRef}
-            className="hide-scrollbar flex min-w-0 flex-1 snap-x gap-2 overflow-x-auto py-1"
+            className="hide-scrollbar min-w-0 flex-1 overscroll-x-contain overflow-x-auto overflow-y-hidden py-1"
           >
-            {images.map((image, index) => (
-              <button
-                key={`${image}-${index}`}
-                type="button"
-                onClick={() => setActiveSelection({ imagesKey, index })}
-                aria-label={`View photo ${index + 1}`}
-                aria-pressed={activeIndex === index}
-                className={`h-16 w-20 flex-none snap-start overflow-hidden rounded-xl border-2 transition-transform duration-150 ease-out hover:z-10 hover:scale-[1.02] focus-visible:z-10 focus-visible:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:h-20 sm:w-24 ${
-                  activeIndex === index
-                    ? "border-[#b81228] opacity-100"
-                    : "border-transparent opacity-65 hover:opacity-100"
-                }`}
-              >
-                <img
-                  src={image}
-                  alt=""
-                  className="h-full w-full object-cover"
-                />
-              </button>
-            ))}
+            <div className="flex w-max snap-x gap-2">
+              {images.map((image, index) => (
+                <button
+                  key={`${image}-${index}`}
+                  type="button"
+                  onClick={() =>
+                    setActiveSelection({ imagesKey, index })
+                  }
+                  aria-label={`View photo ${index + 1}`}
+                  aria-pressed={activeIndex === index}
+                  className={`h-16 w-20 shrink-0 snap-start overflow-hidden rounded-xl border-2 transition-transform duration-150 ease-out hover:z-10 hover:scale-[1.02] focus-visible:z-10 focus-visible:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:h-20 sm:w-24 ${
+                    activeIndex === index
+                      ? "border-[#b81228] opacity-100"
+                      : "border-transparent opacity-65 hover:opacity-100"
+                  }`}
+                >
+                  <img
+                    src={image}
+                    alt=""
+                    draggable={false}
+                    className="block h-full w-full object-cover"
+                  />
+                </button>
+              ))}
+            </div>
           </div>
 
           {images.length > 5 && (

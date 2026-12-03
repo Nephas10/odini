@@ -18,7 +18,6 @@ type Props = {
   listing: StayListing
 }
 
-// Shows a stay listing. Takes data in, renders it. No fetching here.
 export default function StayView({ listing }: Props) {
   const maxGuests = listing.stays?.[0]?.max_guests ?? null
 
@@ -28,7 +27,8 @@ export default function StayView({ listing }: Props) {
       : "Price on request"
 
   return (
-    <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
+    <div className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[repeat(3,minmax(0,1fr))] lg:gap-8">
+
       {/* Left: details */}
       <div className="min-w-0 space-y-6 lg:col-span-2">
 
@@ -41,23 +41,28 @@ export default function StayView({ listing }: Props) {
         />
 
         {/* Title and location */}
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        <div className="min-w-0">
+          <h1 className="break-words text-3xl font-bold tracking-tight text-white [overflow-wrap:anywhere] sm:text-4xl">
             {listing.title}
           </h1>
 
           {listing.location && (
-            <p className="mt-2 flex items-center gap-2 text-white/50">
-              <MapPin size={18} className="text-[#b81228]" />
-              {listing.location}
+            <p className="mt-2 flex min-w-0 items-start gap-2 text-white/50">
+              <MapPin
+                size={18}
+                className="mt-1 shrink-0 text-[#b81228]"
+              />
+              <span className="min-w-0 break-words [overflow-wrap:anywhere]">
+                {listing.location}
+              </span>
             </p>
           )}
         </div>
 
         {/* Quick facts */}
-        <div className="flex flex-wrap gap-3">
-          <div className="flex items-center gap-2 rounded-xl bg-white/5 px-4 py-3 text-sm font-medium text-white/70">
-            <Users size={18} className="text-[#b81228]" />
+        <div className="flex min-w-0 flex-wrap gap-3">
+          <div className="flex max-w-full items-center gap-2 rounded-xl bg-white/5 px-4 py-3 text-sm font-medium text-white/70">
+            <Users size={18} className="shrink-0 text-[#b81228]" />
 
             {maxGuests !== null
               ? `Up to ${maxGuests} ${
@@ -69,12 +74,12 @@ export default function StayView({ listing }: Props) {
 
         {/* Description */}
         {listing.description && (
-          <div>
+          <div className="min-w-0 max-w-full">
             <h2 className="text-lg font-semibold text-white">
               About this stay
             </h2>
 
-            <p className="mt-2 whitespace-pre-line leading-7 text-white/70">
+            <p className="mt-2 whitespace-pre-line break-words leading-7 text-white/70 [overflow-wrap:anywhere]">
               {listing.description}
             </p>
           </div>
@@ -82,9 +87,9 @@ export default function StayView({ listing }: Props) {
       </div>
 
       {/* Right: price and booking */}
-      <aside className="lg:sticky lg:top-6 lg:self-start">
-        <div>
-          <p className="text-2xl font-bold text-[#b81228]">
+      <aside className="w-full min-w-0 lg:sticky lg:top-6 lg:self-start">
+        <div className="min-w-0">
+          <p className="break-words text-2xl font-bold text-[#b81228]">
             {price}
 
             {listing.price !== null && (
