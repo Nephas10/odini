@@ -17,6 +17,7 @@ import {
 import { createClient } from "@/lib/supabase/server"
 import { getCurrentUser } from "@/lib/supabase/auth"
 
+
 type Props = {
   params: Promise<{ id: string }>
 }

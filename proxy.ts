@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr"
 import { NextRequest, NextResponse } from "next/server"
 
 // Pages that need a logged-in user
-const PROTECTED_PREFIXES = ["/user", "/host"]
+const PROTECTED_PREFIXES = ["/user", "/host", "/admin"]
 
 // Pages a logged-in user has no reason to see (they go to /user instead).
 // Not forgot-password / reset-password / callback: the reset flow needs those
