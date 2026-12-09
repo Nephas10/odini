@@ -171,31 +171,22 @@ function LoginForm() {
         {/* Brand */}
         <div className="mb-8 text-center">
 
-          <Link
+          {/* <Link
             href="/"
             aria-label="Odini homepage"
             className="mx-auto flex w-fit flex-col items-center"
           >
-            <div className="relative h-16 w-16 overflow-hidden rounded-2xl border border-white/10 bg-[#7A1F2B] shadow-lg">
-              <Image
-                src="/odini.jpeg"
-                alt="Odini logo"
-                fill
-                sizes="64px"
-                className="object-cover"
-                priority
-              />
-            </div>
+           
 
             <h1 className="mt-4 text-3xl font-black tracking-tight text-white">
               odini
               <span className="text-[#e8365d]">.</span>
             </h1>
-          </Link>
+          </Link> */}
 
-          <p className="mt-2 text-sm text-white/45">
+          {/* <p className="mt-2 text-sm text-white/45">
             Discover places. Experience more.
-          </p>
+          </p> */}
 
         </div>
 

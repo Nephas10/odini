@@ -1,14 +1,25 @@
-import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react"
 
-// Shared building blocks for the listing form, so every field looks and behaves the same.
+import type {
+  InputHTMLAttributes,
+  ReactNode,
+  TextareaHTMLAttributes,
+} from "react"
 
+// Shared styles for all listing form fields.
 export function inputClass(hasError?: boolean) {
-  return `w-full rounded-xl border bg-white px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#7A1F2B] focus:ring-2 focus:ring-[#7A1F2B]/15 ${
-    hasError ? "border-red-300" : "border-gray-200"
-  }`
+  return [
+    "w-full rounded-xl border bg-white px-4 py-3.5",
+    "text-sm text-gray-900 outline-none transition-all duration-200",
+    "placeholder:text-gray-400",
+    "hover:border-gray-300",
+    "focus:border-[#7A1F2B] focus:ring-4 focus:ring-[#7A1F2B]/10",
+    hasError
+      ? "border-red-300 focus:border-red-500 focus:ring-red-100"
+      : "border-gray-200",
+  ].join(" ")
 }
 
-// A label, the input, then a hint or the error message underneath
+// Reusable field wrapper.
 export function Field({
   label,
   htmlFor,
@@ -25,16 +36,30 @@ export function Field({
   children: ReactNode
 }) {
   return (
-    <div>
-      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium text-gray-700">
+    <div className="min-w-0 space-y-2">
+      <label
+        htmlFor={htmlFor}
+        className="block text-sm font-semibold text-gray-800"
+      >
         {label}
-        {required ? <span className="text-[#7A1F2B]"> *</span> : <span className="font-normal text-gray-400"> (optional)</span>}
+        {required ? (
+          <span className="ml-1 text-[#7A1F2B]">*</span>
+        ) : (
+          <span className="ml-1.5 text-xs font-normal text-gray-400">
+            Optional
+          </span>
+        )}
       </label>
+
       {children}
+
       {error ? (
-        <p className="mt-1.5 text-xs text-red-600">{error}</p>
+        <p className="flex items-center gap-1.5 text-xs font-medium text-red-600">
+          <span aria-hidden="true">!</span>
+          {error}
+        </p>
       ) : hint ? (
-        <p className="mt-1.5 text-xs text-gray-500">{hint}</p>
+        <p className="text-xs leading-relaxed text-gray-500">{hint}</p>
       ) : null}
     </div>
   )
@@ -47,12 +72,34 @@ type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   errors?: Record<string, string>
 }
 
-// Text, number, time or date input with its label and error
-export function Input({ name, label, hint, errors, required, ...rest }: InputProps) {
+// Text, number, time or date input.
+export function Input({
+  name,
+  label,
+  hint,
+  errors,
+  required,
+  ...rest
+}: InputProps) {
   const error = errors?.[name]
+
   return (
-    <Field label={label} htmlFor={name} hint={hint} error={error} required={required}>
-      <input id={name} name={name} className={inputClass(!!error)} aria-invalid={!!error} {...rest} />
+    <Field
+      label={label}
+      htmlFor={name}
+      hint={hint}
+      error={error}
+      required={required}
+    >
+      <input
+        id={name}
+        name={name}
+        className={inputClass(!!error)}
+        aria-invalid={!!error}
+        aria-describedby={error ? `${name}-error` : undefined}
+        required={required}
+        {...rest}
+      />
     </Field>
   )
 }
@@ -64,34 +111,71 @@ type TextAreaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
   errors?: Record<string, string>
 }
 
-export function TextArea({ name, label, hint, errors, required, rows = 3, ...rest }: TextAreaProps) {
+// Reusable multiline input.
+export function TextArea({
+  name,
+  label,
+  hint,
+  errors,
+  required,
+  rows = 3,
+  ...rest
+}: TextAreaProps) {
   const error = errors?.[name]
+
   return (
-    <Field label={label} htmlFor={name} hint={hint} error={error} required={required}>
+    <Field
+      label={label}
+      htmlFor={name}
+      hint={hint}
+      error={error}
+      required={required}
+    >
       <textarea
         id={name}
         name={name}
         rows={rows}
-        className={`${inputClass(!!error)} resize-y`}
+        className={`${inputClass(!!error)} resize-y leading-relaxed`}
         aria-invalid={!!error}
+        required={required}
         {...rest}
       />
     </Field>
   )
 }
 
-// A titled group of fields, e.g. "The basics" or "Stay details"
-export function Section({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
+// Consistent section cards throughout the listing form.
+export function Section({
+  title,
+  description,
+  children,
+}: {
+  title: string
+  description?: string
+  children: ReactNode
+}) {
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-100 sm:p-6">
-      <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
-      {description && <p className="mt-1 text-sm text-gray-500">{description}</p>}
-      <div className="mt-5 space-y-5">{children}</div>
+    <section className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm">
+      <div className="border-b border-gray-100 px-5 py-5 sm:px-7">
+        <h2 className="text-lg font-bold tracking-tight text-gray-900">
+          {title}
+        </h2>
+
+        {description && (
+          <p className="mt-1.5 text-sm leading-relaxed text-gray-500">
+            {description}
+          </p>
+        )}
+      </div>
+
+      <div className="space-y-6 px-5 py-6 sm:px-7 sm:py-7">
+        {children}
+      </div>
     </section>
   )
 }
 
-// Tick-box chips, used for amenities and days of the week
+// Selectable chips for amenities and days of the week.
 export function CheckChips({
   name,
   options,
@@ -102,7 +186,7 @@ export function CheckChips({
   defaultValues?: string[]
 }) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-2.5">
       {options.map((option) => (
         <label key={option.value} className="cursor-pointer">
           <input
@@ -112,7 +196,8 @@ export function CheckChips({
             defaultChecked={defaultValues.includes(option.value)}
             className="peer sr-only"
           />
-          <span className="inline-block rounded-full border border-gray-200 bg-white px-3.5 py-2 text-sm text-gray-700 transition peer-checked:border-[#7A1F2B] peer-checked:bg-[#7A1F2B] peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-[#7A1F2B]/30 hover:border-[#7A1F2B]/50">
+
+          <span className="inline-flex items-center rounded-full border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-600 transition-all hover:border-[#7A1F2B]/50 hover:bg-[#F7EDEF]/50 peer-checked:border-[#7A1F2B] peer-checked:bg-[#7A1F2B] peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-[#7A1F2B]/15">
             {option.label}
           </span>
         </label>
