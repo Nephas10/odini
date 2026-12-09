@@ -16,7 +16,7 @@ import {
 
 import { createClient } from "@/lib/supabase/server"
 import { getCurrentUser } from "@/lib/supabase/auth"
-import { LISTING_TYPE_BADGE_CLASS } from "@/components/listings/listingTypeBadge"
+
 
 type Props = {
   params: Promise<{ id: string }>
