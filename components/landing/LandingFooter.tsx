@@ -241,10 +241,18 @@ export default function LandingFooter() {
         {/* Bottom footer */}
         <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/10 pt-7 sm:flex-row sm:items-center">
 
-          <p className="text-xs text-white/40">
-            © {new Date().getFullYear()} Odini.
-            All rights reserved.
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-white/40">
+            <p>
+              © {new Date().getFullYear()} Odini.
+              All rights reserved.
+            </p>
+            <Link href="/terms" className="transition hover:text-white">
+              Terms
+            </Link>
+            <Link href="/privacy" className="transition hover:text-white">
+              Privacy
+            </Link>
+          </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs text-white/45">
             <span>Made for discovery in Zambia</span>
