@@ -9,6 +9,7 @@ import {
 
 import Image from "next/image"
 import Link from "next/link"
+import SocialSignIn from "@/components/auth/SocialSignIn"
 
 import {
   useRouter,
@@ -307,6 +308,9 @@ function SignUpForm() {
                   and exciting activities across Zambia.
                 </p>
               </div>
+
+              {/* Google / Facebook */}
+              <SocialSignIn next={next} mode="signup" />
 
               {/* Signup form */}
               <form
