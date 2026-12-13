@@ -421,6 +421,13 @@ function LoginForm() {
                 className="font-semibold text-[#FF8CA5] hover:underline"
               >
                 Terms and Conditions
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/privacy"
+                className="font-semibold text-[#FF8CA5] hover:underline"
+              >
+                Privacy Policy
               </Link>
               .
             </p>

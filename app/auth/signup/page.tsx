@@ -588,6 +588,15 @@ function SignUpForm() {
                         className="font-semibold text-[#FF8CA5] hover:underline"
                       >
                         Terms and Conditions
+                      </Link>{" "}
+                      and have read the{" "}
+                      <Link
+                        href="/privacy"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-[#FF8CA5] hover:underline"
+                      >
+                        Privacy Policy
                       </Link>
                     </span>
                   </label>
