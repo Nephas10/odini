@@ -5,7 +5,10 @@ import { Bookmark, MapPin, ArrowRight } from "lucide-react"
 
 import { createClient } from "@/lib/supabase/server"
 import { getCurrentUser } from "@/lib/supabase/auth"
+import { getSavedHosts, getSavedVenues } from "@/lib/saved"
+import SaveHostButton from "@/components/saved/SaveHostButton"
 import SaveListingButton from "@/components/saved/SaveListingButton"
+import SaveVenueButton from "@/components/saved/SaveVenueButton"
 import { LISTING_TYPE_BADGE_CLASS } from "@/components/listings/listingTypeBadge"
 
 const PRICE_UNIT: Record<string, string> = {
@@ -41,8 +44,9 @@ export default async function SavedListingsPage() {
     redirect("/auth/login?next=/user/saved")
   }
 
-  // 2. Get saved listings belonging to this user
-  const { data, error } = await supabase
+  // 2. Get this user's saved listings, hosts and venues at the same time
+  const [{ data, error }, savedHosts, savedVenues] = await Promise.all([
+    supabase
     .from("saved_listings")
     .select(`
       listing_id,
@@ -60,7 +64,10 @@ export default async function SavedListingsPage() {
     `)
     .eq("user_id", user.id)
     .eq("listings.is_active", true)
-    .order("created_at", { ascending: false })
+    .order("created_at", { ascending: false }),
+    getSavedHosts(),
+    getSavedVenues(),
+  ])
 
   // 3. Normalize related listing data
   const rows = (data ?? []) as SavedRow[]
@@ -93,12 +100,12 @@ export default async function SavedListingsPage() {
               fill="#e8365d"
               className="text-[#e8365d]"
             />
-            Saved Listings
+            Saved
           </h1>
 
           <p className="mt-3 max-w-2xl text-white/60">
-            All your favourite stays, events and activities
-            in one place.
+            All your favourite stays, events, activities, hosts
+            and venues in one place.
           </p>
 
         </div>
@@ -268,6 +275,80 @@ export default async function SavedListingsPage() {
 
             </div>
           </>
+        )}
+
+        {/* Saved hosts: hidden until there is something to show */}
+        {(savedHosts.error || savedHosts.hosts.length > 0) && (
+          <section className="mt-14">
+            <h2 className="text-2xl font-bold tracking-tight">Saved hosts</h2>
+
+            {savedHosts.error ? (
+              <p role="alert" className="mt-4 text-sm text-white/60">
+                {savedHosts.error} Please refresh the page and try again.
+              </p>
+            ) : (
+              <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {savedHosts.hosts.map((host) => (
+                  <li
+                    key={host.id}
+                    className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 p-5 transition hover:border-white/20"
+                  >
+                    <Link href={`/host/${host.id}`} className="group min-w-0 flex-1">
+                      <h3 className="truncate text-lg font-bold transition group-hover:text-[#e8365d]">
+                        {host.name}
+                      </h3>
+                      <p className="mt-1 text-sm text-white/60">
+                        {host.hostSince
+                          ? `Host since ${new Date(host.hostSince).getFullYear()}`
+                          : "ODINI host"}
+                      </p>
+                    </Link>
+                    <SaveHostButton hostId={host.id} initialSaved={true} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+
+        {/* Saved venues */}
+        {(savedVenues.error || savedVenues.venues.length > 0) && (
+          <section className="mt-14">
+            <h2 className="text-2xl font-bold tracking-tight">Saved venues</h2>
+
+            {savedVenues.error ? (
+              <p role="alert" className="mt-4 text-sm text-white/60">
+                {savedVenues.error} Please refresh the page and try again.
+              </p>
+            ) : (
+              <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {savedVenues.venues.map((venue) => (
+                  <li
+                    key={venue.id}
+                    className="flex items-start justify-between gap-4 rounded-2xl border border-white/10 p-5"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <h3 className="truncate text-lg font-bold">{venue.name}</h3>
+
+                      {venue.description && (
+                        <p className="mt-2 line-clamp-2 text-sm leading-6 text-white/60">
+                          {venue.description}
+                        </p>
+                      )}
+
+                      {venue.location && (
+                        <p className="mt-3 flex items-center gap-2 text-sm text-white/60">
+                          <MapPin size={16} className="shrink-0 text-[#e8365d]" />
+                          <span>{venue.location}</span>
+                        </p>
+                      )}
+                    </div>
+                    <SaveVenueButton venueId={venue.id} initialSaved={true} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         )}
 
       </div>

@@ -4,6 +4,8 @@
 
 export type FypListing = {
   id: string
+  host_id: string
+  host_name: string | null
   title: string
   description: string | null
   listing_type: string

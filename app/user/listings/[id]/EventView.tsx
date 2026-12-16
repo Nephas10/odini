@@ -1,6 +1,7 @@
 
 import { CalendarDays, Clock, MapPin, Ticket, Users } from "lucide-react"
 import BookNowButton from "./BookNowButton"
+import HostLink from "@/components/listings/HostLink"
 import ListingPhotoGallery from "@/components/listings/ListingPhotoGallery"
 
 type EventDetails = {
@@ -12,6 +13,7 @@ type EventDetails = {
 
 type EventListing = {
   id: string
+  host_id: string
   title: string
   description: string | null
   price: number | null
@@ -23,10 +25,11 @@ type EventListing = {
 
 type Props = {
   listing: EventListing
+  hostName: string | null
 }
 
 // Shows an event listing. Takes data in, renders it. No fetching here.
-export default function EventView({ listing }: Props) {
+export default function EventView({ listing, hostName }: Props) {
   const event = Array.isArray(listing.events)
     ? listing.events[0]
     : listing.events
@@ -87,6 +90,8 @@ export default function EventView({ listing }: Props) {
             <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
               {listing.title}
             </h1>
+
+            <HostLink hostId={listing.host_id} name={hostName} />
 
             {listing.location && (
               <p className="mt-2 flex items-center gap-2 text-white/50">

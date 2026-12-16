@@ -1,10 +1,12 @@
 
 import { MapPin, Users } from "lucide-react"
 import BookNowButton from "./BookNowButton"
+import HostLink from "@/components/listings/HostLink"
 import ListingPhotoGallery from "@/components/listings/ListingPhotoGallery"
 
 type StayListing = {
   id: string
+  host_id: string
   title: string
   description: string | null
   price: number | null
@@ -16,9 +18,10 @@ type StayListing = {
 
 type Props = {
   listing: StayListing
+  hostName: string | null
 }
 
-export default function StayView({ listing }: Props) {
+export default function StayView({ listing, hostName }: Props) {
   const maxGuests = listing.stays?.[0]?.max_guests ?? null
 
   const price =
@@ -45,6 +48,8 @@ export default function StayView({ listing }: Props) {
           <h1 className="break-words text-3xl font-bold tracking-tight text-white [overflow-wrap:anywhere] sm:text-4xl">
             {listing.title}
           </h1>
+
+          <HostLink hostId={listing.host_id} name={hostName} />
 
           {listing.location && (
             <p className="mt-2 flex min-w-0 items-start gap-2 text-white/50">

@@ -1,6 +1,7 @@
 
 import { createClient } from "@/lib/supabase/server"
 import { getCurrentUser } from "@/lib/supabase/auth"
+import { getHostNames } from "@/lib/hosts"
 import PublicExploreClient from "./PublicExploreClient"
 
 const GUEST_LISTING_LIMIT = 7
@@ -45,6 +46,7 @@ export default async function PublicExplorePage({
     .from("listings")
     .select(`
       id,
+      host_id,
       title,
       description,
       listing_type,
@@ -82,10 +84,18 @@ export default async function PublicExplorePage({
     ? listings
     : listings.slice(0, GUEST_LISTING_LIMIT)
 
+  // Host names and host pages are for signed-in users only
+  const hostNames = isLoggedIn
+    ? await getHostNames(visibleListings.map((listing) => listing.host_id))
+    : new Map<string, string>()
+
   return (
     <PublicExploreClient
       key={initialCategory}
-      listings={visibleListings}
+      listings={visibleListings.map((listing) => ({
+        ...listing,
+        hostName: hostNames.get(listing.host_id) ?? null,
+      }))}
       hasError={Boolean(error)}
       isLoggedIn={isLoggedIn}
       hasMoreListings={hasMoreListings}

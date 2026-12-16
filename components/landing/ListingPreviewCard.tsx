@@ -22,6 +22,8 @@ export type ListingPreview = {
 
 type Props = {
   listing: ListingPreview
+  // When given, the card shows the host's name instead of the description
+  host?: { id: string; name: string | null }
 }
 
 // Category-specific styling
@@ -54,6 +56,7 @@ function formatPrice(price: number | null) {
 
 export default function ListingPreviewCard({
   listing,
+  host,
 }: Props) {
   const category =
     CATEGORY_CONFIG[
@@ -63,10 +66,10 @@ export default function ListingPreviewCard({
   const Icon = category?.icon ?? Compass
 
   return (
-    <Link
-      href={`/listing/${listing.id}`}
-      aria-label={`View details for ${listing.title}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#302A2E] bg-black shadow-md shadow-black/5 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#e8365d]/50 hover:shadow-xl hover:shadow-[#7A1F2B]/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8365d]"
+    // The title's link stretches over the whole card, so the host link
+    // can sit on top of it (links can't be nested)
+    <article
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#302A2E] bg-black shadow-md shadow-black/5 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#e8365d]/50 hover:shadow-xl hover:shadow-[#7A1F2B]/15"
     >
       {/* Listing image */}
       <div className="relative h-56 shrink-0 overflow-hidden bg-[#30262B] sm:h-60">
@@ -118,14 +121,31 @@ export default function ListingPreviewCard({
 
         {/* Title */}
         <h3 className="line-clamp-2 text-lg font-bold leading-snug tracking-tight text-white transition-colors group-hover:text-[#FF8CA5] sm:text-xl">
-          {listing.title}
+          <Link
+            href={`/listing/${listing.id}`}
+            aria-label={`View details for ${listing.title}`}
+            className="outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-[#e8365d]"
+          >
+            {listing.title}
+          </Link>
         </h3>
 
-        {/* Description */}
-        <p className="mt-3 line-clamp-2 min-h-12 text-sm leading-6 text-white/55">
-          {listing.description ||
-            "Discover more about this experience and what it has to offer on Odini."}
-        </p>
+        {/* Host, or the description where no host is given */}
+        {host ? (
+          host.name && (
+            <Link
+              href={`/host/${host.id}`}
+              className="relative z-10 mt-3 max-w-full self-start truncate text-sm leading-6 text-white/70 transition hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8365d]"
+            >
+              {host.name}
+            </Link>
+          )
+        ) : (
+          <p className="mt-3 line-clamp-2 min-h-12 text-sm leading-6 text-white/55">
+            {listing.description ||
+              "Discover more about this experience and what it has to offer on Odini."}
+          </p>
+        )}
 
         {/* Location */}
         <div className="mt-4 flex items-start gap-2 text-sm text-white/65">
@@ -170,6 +190,6 @@ export default function ListingPreviewCard({
           </div>
         </div>
       </div>
-    </Link>
+    </article>
   )
 }
