@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server"
 import { getCurrentUser } from "@/lib/supabase/auth"
+import { getHostNames } from "@/lib/hosts"
 import FYPFeed from "./FYPFeed"
 import { rankForYou, type FypListing, type UserSignals } from "./ranking"
 
@@ -23,6 +24,7 @@ export default async function FYPPage() {
     .from("listings")
     .select(`
       id,
+      host_id,
       title,
       description,
       listing_type,
@@ -56,10 +58,13 @@ export default async function FYPPage() {
     )
   }
 
+  const hostNames = await getHostNames((rows ?? []).map((row) => row.host_id))
+
   const listings: FypListing[] = (rows ?? []).map(({ events, ...listing }) => {
     const event = one(events)
     return {
       ...listing,
+      host_name: hostNames.get(listing.host_id) ?? null,
       event_time: event?.event_time ?? null,
       available_slots: event?.available_slots ?? null,
     }

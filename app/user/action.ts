@@ -18,6 +18,7 @@ export async function getListings() {
     .from("listings")
     .select(`
       id,
+      host_id,
       listing_type,
       title,
       description,
@@ -58,6 +59,7 @@ export async function getListingById(id: string) {
     .from("listings")
     .select(`
       id,
+      host_id,
       listing_type,
       title,
       description,

@@ -17,6 +17,8 @@ import ListingPreviewCard from "@/components/landing/ListingPreviewCard"
 
 type PublicListing = {
   id: string
+  host_id: string
+  hostName: string | null
   title: string
   description: string | null
   listing_type: string
@@ -616,6 +618,7 @@ export default function PublicExploreClient({
               <ListingPreviewCard
                 key={listing.id}
                 listing={listing}
+                host={{ id: listing.host_id, name: listing.hostName }}
               />
             ))}
           </div>
