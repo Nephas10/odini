@@ -26,3 +26,53 @@ body {
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Landing page hero: the headline rises in and the photo settles */
+@keyframes landing-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes landing-settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+.landing-hero-line {
+  animation: landing-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.landing-hero-photo {
+  animation: landing-settle 2.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-hero-line,
+  .landing-hero-photo {
+    animation: none;
+  }
+}
+
+/* Landing page hosts: endless rows that rest while pointed at or focused */
+@keyframes landing-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.landing-marquee-track {
+  animation: landing-marquee 60s linear infinite;
+}
+
+.landing-marquee:hover .landing-marquee-track,
+.landing-marquee:focus-within .landing-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-marquee-track {
+    animation: none;
+  }
+}
