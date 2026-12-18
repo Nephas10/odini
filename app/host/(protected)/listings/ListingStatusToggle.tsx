@@ -36,11 +36,11 @@ export default function ListingStatusToggle({ listingId, isActive }: Props) {
         aria-checked={active}
         onClick={toggle}
         disabled={isPending}
-        className="inline-flex items-center gap-2 text-sm font-medium disabled:opacity-60"
+        className="inline-flex items-center gap-2 text-sm font-medium disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8365d] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
       >
         <span
           className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-            active ? "bg-green-600" : "bg-gray-300"
+            active ? "bg-green-600" : "bg-white/30"
           }`}
         >
           <span
@@ -49,11 +49,11 @@ export default function ListingStatusToggle({ listingId, isActive }: Props) {
             }`}
           />
         </span>
-        <span className={active ? "text-green-700" : "text-gray-500"}>
+        <span className={active ? "text-emerald-300" : "text-white/60"}>
           {active ? "Published" : "Draft"}
         </span>
       </button>
-      {error && <p className="mt-1.5 text-xs text-red-600">{error}</p>}
+      {error && <p className="mt-1.5 text-xs text-rose-300">{error}</p>}
     </div>
   )
 }

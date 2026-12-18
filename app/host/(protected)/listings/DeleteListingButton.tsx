@@ -50,7 +50,7 @@ export default function DeleteListingButton({
         disabled={isPending}
         title="Delete listing"
         aria-label={`Delete ${listingTitle}`}
-        className="flex h-9 w-9 items-center justify-center rounded-full border border-red-200 text-red-600 transition hover:border-red-500 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex h-9 w-9 items-center justify-center rounded-full border border-white/40 text-white/70 transition hover:border-[#e8365d] hover:bg-[#e8365d]/10 hover:text-[#e8365d] disabled:cursor-not-allowed disabled:opacity-50"
       >
         <Trash2 size={16} />
       </button>
@@ -58,7 +58,7 @@ export default function DeleteListingButton({
       {state.error && (
         <p
           role="alert"
-          className="mt-2 max-w-48 text-xs text-red-600"
+          className="mt-2 max-w-48 text-xs text-rose-300"
         >
           {state.error}
         </p>

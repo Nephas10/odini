@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   Eye,
   FilePenLine,
-  ImageIcon,
   Images,
   LayoutGrid,
   MapPin,
@@ -19,6 +18,7 @@ import {
   Sparkles,
 } from "lucide-react"
 
+import { LISTING_TYPE_BADGE_CLASS } from "@/components/listings/listingTypeBadge"
 import { createClient } from "@/lib/supabase/server"
 import { getCurrentUser } from "@/lib/supabase/auth"
 import ListingStatusToggle from "./ListingStatusToggle"
@@ -550,7 +550,7 @@ export default async function HostListingsPage({
         ) : (
 
           /* LISTING CARDS */
-          <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
             {shown.map((listing) => {
               const photoCount =
@@ -565,30 +565,28 @@ export default async function HostListingsPage({
               return (
                 <article
                   key={listing.id}
-                  className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-200 hover:-translate-y-1 hover:border-[#7A1F2B]/20 hover:shadow-xl hover:shadow-[#3D0F15]/[0.06]"
+                  className="group min-w-0 overflow-hidden rounded-xl bg-black"
                 >
 
                   {/* LISTING IMAGE */}
-                  <div className="relative h-48 overflow-hidden bg-[#F7EDEF]">
+                  <div className="relative h-56 overflow-hidden rounded-xl bg-black">
 
                     {coverImage ? (
                       <img
                         src={coverImage}
                         alt={listing.title}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     ) : (
-                      <div className="flex h-full flex-col items-center justify-center gap-3 text-[#7A1F2B]/50">
-                        <ImageIcon size={32} strokeWidth={1.5} />
-
-                        <span className="text-xs font-medium">
-                          No photo uploaded yet
-                        </span>
+                      <div className="flex h-full items-center justify-center text-sm text-white/70">
+                        Photo coming soon
                       </div>
                     )}
 
                     {/* CATEGORY */}
-                    <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-[#3D0F15]/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
+                    <span
+                      className={`${LISTING_TYPE_BADGE_CLASS} absolute left-2.5 top-2.5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest`}
+                    >
                       {listing.listing_type}
                     </span>
 
@@ -603,76 +601,43 @@ export default async function HostListingsPage({
                   </div>
 
                   {/* DETAILS */}
-                  <div className="flex flex-1 flex-col p-5">
-
-                    {/* PUBLISH STATUS */}
-                    <div className="mb-3">
-                      <span
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold ${
-                          listing.is_active
-                            ? "bg-emerald-50 text-emerald-700"
-                            : "bg-gray-100 text-gray-600"
-                        }`}
-                      >
-                        <span
-                          className={`h-1.5 w-1.5 rounded-full ${
-                            listing.is_active
-                              ? "bg-emerald-500"
-                              : "bg-gray-400"
-                          }`}
-                        />
-
-                        {listing.is_active
-                          ? "Published"
-                          : "Draft"}
-                      </span>
-                    </div>
-
-                    <h3 className="line-clamp-2 min-h-12 text-base font-bold leading-6 text-[#3D0F15]">
+                  <div className="flex flex-col px-1 pb-3 pt-2.5">
+                    <h3 className="line-clamp-2 min-h-10 break-words text-sm font-bold leading-snug text-white">
                       {listing.title}
                     </h3>
 
-                    <div className="mt-2 flex min-h-5 items-center gap-1.5 text-sm text-gray-500">
+                    <div className="mt-2 flex min-h-5 items-center gap-1.5 text-xs leading-5 text-white/70">
                       <MapPin
-                        size={15}
-                        className="shrink-0 text-[#7A1F2B]"
+                        size={16}
+                        className="shrink-0 text-[#e8365d]"
                       />
 
-                      <span className="truncate">
+                      <span className="min-w-0 break-words">
                         {listing.location ||
                           "Location not specified"}
                       </span>
                     </div>
 
                     {/* PRICE */}
-                    <div className="mt-5 rounded-xl bg-[#F8F7F7] px-4 py-3">
-
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                        Listed Price
-                      </p>
-
-                      <div className="mt-1 flex flex-wrap items-baseline gap-1">
-
-                        <span className="text-xl font-bold tracking-tight text-[#7A1F2B]">
-                          {listing.price != null
-                            ? `K${listing.price.toLocaleString("en-ZM")}`
-                            : "On request"}
-                        </span>
+                    <div className="mt-2.5 flex flex-wrap items-end justify-between gap-2">
+                      <p className="min-w-0 break-words text-sm font-bold text-white">
+                        {listing.price != null
+                          ? `K${listing.price.toLocaleString("en-ZM")}`
+                          : "Price on request"}
 
                         {listing.price != null &&
                           PRICE_UNIT[listing.listing_type] && (
-                            <span className="text-xs text-gray-500">
+                            <span className="ml-1 text-xs font-medium text-white/70">
                               {PRICE_UNIT[listing.listing_type]}
                             </span>
                           )}
-
-                      </div>
+                      </p>
                     </div>
 
                     {/* PUBLISH CONTROL */}
-                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4">
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-3">
 
-                      <span className="text-xs font-semibold text-gray-600">
+                      <span className="text-xs font-semibold text-white/70">
                         Listing visibility
                       </span>
 
@@ -684,14 +649,14 @@ export default async function HostListingsPage({
                     </div>
 
                     {/* ACTIONS */}
-                    <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
+                    <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">
 
                       {listing.is_active && (
                         <Link
                           href={`/user/listings/${listing.id}`}
                           aria-label={`View ${listing.title} as a guest`}
                           title="View as guest"
-                          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-500 transition hover:border-[#7A1F2B]/30 hover:bg-[#F7EDEF] hover:text-[#7A1F2B]"
+                          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/40 bg-black text-white/80 transition hover:border-[#e8365d] hover:text-white"
                         >
                           <Eye size={17} />
                         </Link>
@@ -699,7 +664,7 @@ export default async function HostListingsPage({
 
                       <Link
                         href={`/host/listings/${listing.id}/edit`}
-                        className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-[#7A1F2B] px-4 text-sm font-semibold text-white transition hover:bg-[#5E1721]"
+                        className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-[#e8365d] px-4 text-sm font-semibold text-black transition hover:bg-[#d02d50] hover:text-white"
                       >
                         <Pencil size={15} />
                         Edit Listing
