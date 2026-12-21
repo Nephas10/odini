@@ -1,12 +1,20 @@
+
 "use client"
 
 import { useRef, useState } from "react"
-import { ImagePlus, Loader2, Star, X } from "lucide-react"
+import {
+  ImagePlus,
+  Loader2,
+  Star,
+  X,
+  Images,
+  CheckCircle2,
+} from "lucide-react"
 import { createClient } from "@/lib/supabase/supabase"
 
 const BUCKET = "listing-photos"
 const MAX_PHOTOS = 8
-const MAX_BYTES = 5 * 1024 * 1024 // 5 MB, same limit as the bucket
+const MAX_BYTES = 5 * 1024 * 1024
 const ALLOWED = ["image/jpeg", "image/png", "image/webp"]
 
 type Props = {
@@ -15,9 +23,11 @@ type Props = {
   error?: string
 }
 
-// Uploads photos straight to Supabase Storage and keeps their addresses in order.
-// The first photo is the cover. The form receives the list through hidden "photos" inputs.
-export default function PhotoUploader({ userId, defaultPhotos = [], error }: Props) {
+export default function PhotoUploader({
+  userId,
+  defaultPhotos = [],
+  error,
+}: Props) {
   const [photos, setPhotos] = useState<string[]>(defaultPhotos)
   const [uploading, setUploading] = useState(0)
   const [message, setMessage] = useState("")
@@ -27,6 +37,7 @@ export default function PhotoUploader({ userId, defaultPhotos = [], error }: Pro
 
   async function handleFiles(fileList: FileList | null) {
     if (!fileList || fileList.length === 0) return
+
     setMessage("")
 
     const files = Array.from(fileList)
@@ -37,14 +48,17 @@ export default function PhotoUploader({ userId, defaultPhotos = [], error }: Pro
         skipped.push(`${file.name} isn't a JPG, PNG or WebP photo`)
         return false
       }
+
       if (file.size > MAX_BYTES) {
         skipped.push(`${file.name} is bigger than 5 MB`)
         return false
       }
+
       return true
     })
 
     const toUpload = valid.slice(0, spaceLeft)
+
     if (valid.length > toUpload.length) {
       skipped.push(`only ${MAX_PHOTOS} photos are allowed per listing`)
     }
@@ -53,63 +67,107 @@ export default function PhotoUploader({ userId, defaultPhotos = [], error }: Pro
       const supabase = createClient()
       setUploading(toUpload.length)
 
-      // Upload in parallel; keep the ones that succeed, in the order chosen
       const results = await Promise.all(
         toUpload.map(async (file) => {
-          const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg"
+          const ext =
+            file.type === "image/png"
+              ? "png"
+              : file.type === "image/webp"
+                ? "webp"
+                : "jpg"
+
           const path = `${userId}/${crypto.randomUUID()}.${ext}`
 
           const { error: uploadError } = await supabase.storage
             .from(BUCKET)
-            .upload(path, file, { cacheControl: "31536000", upsert: false })
+            .upload(path, file, {
+              cacheControl: "31536000",
+              upsert: false,
+            })
 
           if (uploadError) {
             console.error("Photo upload failed:", uploadError.message)
             skipped.push(`${file.name} couldn't be uploaded`)
             return null
           }
+
           return supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl
         })
       )
 
-      setPhotos((current) => [...current, ...results.filter((url): url is string => !!url)])
+      setPhotos((current) => [
+        ...current,
+        ...results.filter((url): url is string => !!url),
+      ])
+
       setUploading(0)
     }
 
-    if (skipped.length > 0) setMessage(`Skipped: ${skipped.join("; ")}.`)
-    if (fileInput.current) fileInput.current.value = ""
+    if (skipped.length > 0) {
+      setMessage(`Skipped: ${skipped.join("; ")}.`)
+    }
+
+    if (fileInput.current) {
+      fileInput.current.value = ""
+    }
   }
 
   function remove(url: string) {
-    setPhotos((current) => current.filter((p) => p !== url))
+    setPhotos((current) => current.filter((photo) => photo !== url))
   }
 
   function makeCover(url: string) {
-    setPhotos((current) => [url, ...current.filter((p) => p !== url)])
+    setPhotos((current) => [
+      url,
+      ...current.filter((photo) => photo !== url),
+    ])
   }
 
   return (
-    <div>
-      {/* What the form submits, in order (first = cover) */}
+    <div className="space-y-4">
+      {/* Ordered photo URLs submitted with the form */}
       {photos.map((url) => (
         <input key={url} type="hidden" name="photos" value={url} />
       ))}
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {/* Upload information */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
+          <Images size={17} className="text-[#7A1F2B]" />
+          Listing gallery
+        </div>
+
+        <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600">
+          {photos.length} / {MAX_PHOTOS} photos
+        </span>
+      </div>
+
+      {/* Photo gallery */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {photos.map((url, index) => (
-          <div key={url} className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-[#F7EDEF]">
-            <img src={url} alt={`Listing photo ${index + 1}`} className="h-full w-full object-cover" />
+          <div
+            key={url}
+            className="group relative aspect-[4/3] min-w-0 overflow-hidden rounded-2xl border border-gray-200 bg-gray-100"
+          >
+            <img
+              src={url}
+              alt={`Listing photo ${index + 1}`}
+              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+
+            {/* Image overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 opacity-70 transition group-hover:opacity-100" />
 
             {index === 0 ? (
-              <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-[#D4A64A] px-2 py-0.5 text-[11px] font-bold text-[#3D0F15]">
+              <span className="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-[#D4A64A] px-2.5 py-1 text-[11px] font-bold text-[#3D0F15] shadow-sm">
                 <Star size={11} fill="currentColor" />
-                Cover
+                Cover photo
               </span>
             ) : (
               <button
                 type="button"
                 onClick={() => makeCover(url)}
-                className="absolute left-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm transition hover:bg-black/80"
+                className="absolute left-2 top-2 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-white opacity-100 backdrop-blur-sm transition hover:bg-[#D4A64A] hover:text-[#3D0F15] sm:opacity-0 sm:group-hover:opacity-100"
               >
                 Make cover
               </button>
@@ -119,10 +177,17 @@ export default function PhotoUploader({ userId, defaultPhotos = [], error }: Pro
               type="button"
               onClick={() => remove(url)}
               aria-label={`Remove photo ${index + 1}`}
-              className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition hover:bg-red-600"
+              className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/65 text-white shadow-sm backdrop-blur-sm transition hover:bg-red-600"
             >
-              <X size={14} />
+              <X size={15} />
             </button>
+
+            {index === 0 && (
+              <div className="absolute bottom-2 left-2 flex items-center gap-1.5 text-[11px] font-medium text-white">
+                <CheckCircle2 size={13} />
+                Main listing image
+              </div>
+            )}
           </div>
         ))}
 
@@ -132,19 +197,33 @@ export default function PhotoUploader({ userId, defaultPhotos = [], error }: Pro
             type="button"
             onClick={() => fileInput.current?.click()}
             disabled={uploading > 0}
-            className={`flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed text-sm transition disabled:cursor-wait ${
-              error ? "border-red-300 text-red-600" : "border-[#7A1F2B]/30 text-[#7A1F2B] hover:border-[#7A1F2B] hover:bg-[#F7EDEF]"
+            className={`flex aspect-[4/3] min-w-0 flex-col items-center justify-center rounded-2xl border-2 border-dashed p-3 text-center transition-all disabled:cursor-wait ${
+              error
+                ? "border-red-300 bg-red-50/50 text-red-600"
+                : "border-[#7A1F2B]/25 bg-[#F7EDEF]/40 text-[#7A1F2B] hover:border-[#7A1F2B] hover:bg-[#F7EDEF]"
             }`}
           >
             {uploading > 0 ? (
               <>
-                <Loader2 size={22} className="animate-spin" />
-                Uploading {uploading}...
+                <Loader2 size={26} className="mb-2 animate-spin" />
+                <span className="text-sm font-semibold">
+                  Uploading {uploading}...
+                </span>
+                <span className="mt-1 text-xs opacity-70">
+                  Please wait
+                </span>
               </>
             ) : (
               <>
-                <ImagePlus size={22} />
-                {photos.length === 0 ? "Add photos" : "Add more"}
+                <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-xl bg-white shadow-sm">
+                  <ImagePlus size={22} />
+                </div>
+                <span className="text-sm font-semibold">
+                  {photos.length === 0 ? "Add photos" : "Add more photos"}
+                </span>
+                <span className="mt-1 text-xs opacity-70">
+                  {spaceLeft} remaining
+                </span>
               </>
             )}
           </button>
@@ -157,14 +236,27 @@ export default function PhotoUploader({ userId, defaultPhotos = [], error }: Pro
         accept={ALLOWED.join(",")}
         multiple
         className="hidden"
-        onChange={(e) => handleFiles(e.target.files)}
+        onChange={(event) => handleFiles(event.target.files)}
       />
 
-      <p className="mt-2 text-xs text-gray-500">
-        Up to {MAX_PHOTOS} photos, JPG, PNG or WebP, 5 MB each. The first photo is the cover guests see first.
-      </p>
-      {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
-      {message && <p className="mt-1 text-xs text-[#8A6A1F]">{message}</p>}
+      {/* Upload guidance */}
+      <div className="rounded-xl bg-gray-50 px-4 py-3">
+        <p className="text-xs leading-relaxed text-gray-500">
+          Upload up to 8 photos in JPG, PNG or WebP format. Each photo must be
+          5 MB or smaller. Your first photo will be displayed as the main
+          listing image.
+        </p>
+      </div>
+
+      {error && (
+        <p className="text-xs font-medium text-red-600">{error}</p>
+      )}
+
+      {message && (
+        <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-800">
+          {message}
+        </p>
+      )}
     </div>
   )
 }

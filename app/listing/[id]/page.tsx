@@ -1,6 +1,7 @@
 
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import HostLink from "@/components/listings/HostLink"
 import { LISTING_TYPE_BADGE_CLASS } from "@/components/listings/listingTypeBadge"
 import {
   ArrowLeft,
@@ -16,6 +17,7 @@ import {
 
 import { createClient } from "@/lib/supabase/server"
 import { getCurrentUser } from "@/lib/supabase/auth"
+import { getHostNames } from "@/lib/hosts"
 
 
 type Props = {
@@ -83,6 +85,7 @@ export default async function PublicListingPage({
     .from("listings")
     .select(`
       id,
+      host_id,
       title,
       description,
       listing_type,
@@ -106,6 +109,11 @@ export default async function PublicListingPage({
   if (!listing) {
     notFound()
   }
+
+  // Host names and host pages are for signed-in users only
+  const hostName = user
+    ? (await getHostNames([listing.host_id])).get(listing.host_id)
+    : null
 
   // Existing authenticated booking route
   const bookingPath = `/user/listings/${listing.id}`
@@ -218,6 +226,8 @@ export default async function PublicListingPage({
           <h1 className="mt-5 max-w-4xl text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl">
             {listing.title}
           </h1>
+
+          <HostLink hostId={listing.host_id} name={hostName} />
 
           {listing.location && (
             <p className="mt-4 flex items-center gap-2 text-sm text-white/60">

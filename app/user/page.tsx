@@ -5,6 +5,7 @@ import { normalizeEventSchedule } from "@/lib/explore/eventDates"
 import { unstable_rethrow } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 import { getCurrentUser } from "@/lib/supabase/auth"
+import { getHostNames } from "@/lib/hosts"
 
 
 export default async function UserPage() {
@@ -33,6 +34,10 @@ export default async function UserPage() {
       ? supabase.from("saved_listings").select("listing_id").eq("user_id", user.id)
       : Promise.resolve(null),
   ])
+
+  const hostNames = await getHostNames(
+    (result.listings ?? []).map((listing) => listing.host_id)
+  )
 
   let savedIds: string[] = []
 
@@ -72,6 +77,7 @@ export default async function UserPage() {
           <ListingsClient
             listings={(result.listings ?? []).map((listing) => ({
               ...listing,
+              hostName: hostNames.get(listing.host_id) ?? null,
               eventSchedule: normalizeEventSchedule(
                 listing.events
               ),

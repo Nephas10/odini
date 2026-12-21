@@ -68,3 +68,21 @@ export type AdminOverview = {
     amount_7d: number
   }[]
 }
+
+// Shape of one row from public.admin_hosts() (supabase/sql/odini-admin-3-hosts.sql)
+export type AdminHost = {
+  host_id: string
+  business_name: string | null
+  host_name: string | null
+  email: string | null
+  phone: string | null
+  host_since: string | null
+  live_listings: number
+  total_listings: number
+  bookings_total: number
+  bookings_30d: number
+  waiting_on_host: number
+  waiting_over_24h: number
+  oldest_waiting_since: string | null
+  last_booking_at: string | null
+}

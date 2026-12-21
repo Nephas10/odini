@@ -1,10 +1,12 @@
 
 import { Clock, Flag, MapPin, Tag, Users } from "lucide-react"
 import BookNowButton from "./BookNowButton"
+import HostLink from "@/components/listings/HostLink"
 import ListingPhotoGallery from "@/components/listings/ListingPhotoGallery"
 
 type ActivityListing = {
   id: string
+  host_id: string
   title: string
   description: string | null
   price: number | null
@@ -21,6 +23,7 @@ type ActivityListing = {
 
 type Props = {
   listing: ActivityListing
+  hostName: string | null
 }
 
 // Turns 90 into "1 hr 30 min", 45 into "45 min", 120 into "2 hrs"
@@ -36,7 +39,7 @@ function formatDuration(minutes: number): string {
 }
 
 // Shows an activity listing. Takes data in, renders it. No fetching here.
-export default function ActivityView({ listing }: Props) {
+export default function ActivityView({ listing, hostName }: Props) {
   const activity = listing.activities?.[0]
 
   const price =
@@ -61,6 +64,8 @@ export default function ActivityView({ listing }: Props) {
           <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
             {listing.title}
           </h1>
+
+          <HostLink hostId={listing.host_id} name={hostName} />
 
           {listing.location && (
             <p className="mt-2 flex items-center gap-2 text-white/50">

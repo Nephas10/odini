@@ -9,6 +9,7 @@ import {
 
 import Image from "next/image"
 import Link from "next/link"
+import SocialSignIn from "@/components/auth/SocialSignIn"
 
 import {
   useRouter,
@@ -86,6 +87,10 @@ function LoginForm() {
 
   const linkExpired =
     searchParams.get("error") === "link"
+
+  // Google/Facebook sign-in was cancelled or failed
+  const socialFailed =
+    searchParams.get("error") === "oauth"
 
   // Handle login
   const handleSubmit = async (
@@ -171,31 +176,22 @@ function LoginForm() {
         {/* Brand */}
         <div className="mb-8 text-center">
 
-          <Link
+          {/* <Link
             href="/"
             aria-label="Odini homepage"
             className="mx-auto flex w-fit flex-col items-center"
           >
-            <div className="relative h-16 w-16 overflow-hidden rounded-2xl border border-white/10 bg-[#7A1F2B] shadow-lg">
-              <Image
-                src="/odini.jpeg"
-                alt="Odini logo"
-                fill
-                sizes="64px"
-                className="object-cover"
-                priority
-              />
-            </div>
+           
 
             <h1 className="mt-4 text-3xl font-black tracking-tight text-white">
               odini
               <span className="text-[#e8365d]">.</span>
             </h1>
-          </Link>
+          </Link> */}
 
-          <p className="mt-2 text-sm text-white/45">
+          {/* <p className="mt-2 text-sm text-white/45">
             Discover places. Experience more.
-          </p>
+          </p> */}
 
         </div>
 
@@ -230,6 +226,20 @@ function LoginForm() {
               Please request a new one.
             </div>
           )}
+
+          {/* Google / Facebook sign-in failed */}
+          {socialFailed && (
+            <div
+              role="alert"
+              className="mb-6 rounded-xl border border-amber-500/20 bg-amber-500/10 p-4 text-sm text-amber-200"
+            >
+              That sign-in didn&apos;t go through. Please try again,
+              or log in with your email.
+            </div>
+          )}
+
+          {/* Google / Facebook */}
+          <SocialSignIn next={next} mode="login" />
 
           {/* Login form */}
           <form
@@ -430,6 +440,13 @@ function LoginForm() {
                 className="font-semibold text-[#FF8CA5] hover:underline"
               >
                 Terms and Conditions
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/privacy"
+                className="font-semibold text-[#FF8CA5] hover:underline"
+              >
+                Privacy Policy
               </Link>
               .
             </p>

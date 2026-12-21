@@ -100,6 +100,16 @@ export default function FYPCard({ listing, isFirst = false }: Props) {
             {listing.title}
           </h2>
 
+          {/* Host */}
+          {listing.host_name && (
+            <Link
+              href={`/host/${listing.host_id}`}
+              className="mt-2 inline-block max-w-full truncate align-top text-sm font-semibold text-white transition-colors hover:text-[#FF8CA5] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8365d]"
+            >
+              {listing.host_name}
+            </Link>
+          )}
+
           {/* Description remains available on short screens. */}
           {listing.description && (
             <p className="mt-2 line-clamp-2 max-w-lg break-words text-sm leading-relaxed text-white/75">

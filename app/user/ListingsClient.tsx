@@ -22,6 +22,8 @@ import { LISTING_TYPE_BADGE_CLASS } from "@/components/listings/listingTypeBadge
 
 type Listing = {
   id: string
+  host_id: string
+  hostName: string | null
   listing_type: string
   title: string
   description: string | null
@@ -542,11 +544,9 @@ export default function ListingsClient({
                 key={listing.id}
                 className="relative min-w-0"
               >
-                {/* Clickable listing card */}
-                <Link
-                  href={`/user/listings/${listing.id}`}
-                  className={`group block min-w-0 overflow-hidden rounded-xl bg-black ${focusClass}`}
-                >
+                {/* The title's link stretches over the whole card, so the
+                    host link can sit on top of it (links can't be nested) */}
+                <div className="group min-w-0 overflow-hidden rounded-xl bg-black">
                   {/* Image */}
                   <div className="relative h-56 overflow-hidden rounded-xl bg-black">
                     {listing.image_url ? (
@@ -573,14 +573,22 @@ export default function ListingsClient({
                   {/* Listing content */}
                   <div className="px-1 pb-3 pt-2.5">
                     <h3 className="line-clamp-2 break-words text-sm font-bold leading-snug text-white transition-colors duration-200 group-hover:text-[#e8365d]">
-                      {listing.title}
+                      <Link
+                        href={`/user/listings/${listing.id}`}
+                        className="outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-[#e8365d]"
+                      >
+                        {listing.title}
+                      </Link>
                     </h3>
 
-                    {/* Description */}
-                    {listing.description && (
-                      <p className="mt-1.5 line-clamp-2 break-words text-sm leading-5 text-white/70">
-                        {listing.description}
-                      </p>
+                    {/* Host */}
+                    {listing.hostName && (
+                      <Link
+                        href={`/host/${listing.host_id}`}
+                        className={`relative z-10 mt-1.5 inline-block max-w-full truncate rounded-sm align-top text-sm leading-5 text-white/70 outline-none transition hover:text-white hover:underline ${focusClass}`}
+                      >
+                        {listing.hostName}
+                      </Link>
                     )}
 
                     {/* Location */}
@@ -617,9 +625,9 @@ export default function ListingsClient({
                       </span>
                     </div>
                   </div>
-                </Link>
+                </div>
 
-                {/* Save button sits outside the listing Link */}
+                {/* Save button sits above the stretched listing link */}
                 <div className="absolute right-3 top-3 z-10">
                   <SaveListingButton
                     listingId={listing.id}

@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { getHostNames } from "@/lib/hosts"
 import { getListingById } from "../../action"
 import StayView from "./StayView"
 import EventView from "./EventView"
@@ -18,13 +19,15 @@ export default async function ListingDetailsPage({ params }: Props) {
   }
 
   const listing = result.listing
+  const hostNames = await getHostNames([listing.host_id])
+  const hostName = hostNames.get(listing.host_id) ?? null
 
   return (
     <main className="min-h-screen bg-black text-white">
       <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-        {listing.listing_type === "stay" && <StayView listing={listing} />}
-        {listing.listing_type === "event" && <EventView listing={listing} />}
-        {listing.listing_type === "activity" && <ActivityView listing={listing} />}
+        {listing.listing_type === "stay" && <StayView listing={listing} hostName={hostName} />}
+        {listing.listing_type === "event" && <EventView listing={listing} hostName={hostName} />}
+        {listing.listing_type === "activity" && <ActivityView listing={listing} hostName={hostName} />}
       </div>
     </main>
   )
