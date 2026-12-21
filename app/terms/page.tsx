@@ -1,208 +1,324 @@
+
 import Link from "next/link"
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, ShieldCheck } from "lucide-react"
 
 export const metadata = {
   title: "Terms and Conditions | ODINI",
 }
 
-const EFFECTIVE_DATE = "9 October 2026"
-const LAST_UPDATED = "9 October 2026"
+const EFFECTIVE_DATE = "15 December 2026"
+const LAST_UPDATED = "15 December 2026"
 
-// Each section: a heading and its paragraphs, word for word from the ODINI terms document.
-const SECTIONS: { title: string; paragraphs: string[] }[] = [
+const SUMMARY =
+  "ODINI helps you find experiences and connects you with the business that offers them. ODINI does not take payments yet. When you book, we send your request to the host on WhatsApp, and you agree payment directly with them."
+
+type Block = string | { steps: string[] }
+
+const SECTIONS: { title: string; blocks: Block[] }[] = [
   {
     title: "Agreement and company information",
-    paragraphs: [
-      "These Terms govern use of the ODINI website, applications and related services operated by ODINI Technologies Limited (“ODINI”, “we”, “us”). By creating an account or using the platform, you agree to these Terms and our Privacy Policy.",
-      "Registered company number: 120251038014. Incorporated on 23 December 2025 in Zambia. Legal correspondence address: Plot 2786, Off Airport Road, Meanwood Ndeke, Lusaka, Lusaka Province, Zambia. Contact email: odinizambia@gmail.com. Telephone: +260 967 047 847 / +260 778 002 538.",
+    blocks: [
+      "These Terms apply to the ODINI website, apps and related services run by ODINI Technologies Limited (“ODINI”, “we”, “us”). By creating an account or using the platform, you agree to these Terms and our Privacy Policy.",
+      "ODINI Technologies Limited is registered in Zambia under company number 120251038014, incorporated on 23 December 2025. Our address is Plot 2786, Off Airport Road, Meanwood Ndeke, Lusaka, Lusaka Province, Zambia.",
     ],
   },
   {
     title: "What ODINI provides",
-    paragraphs: [
-      "ODINI is a discovery and booking platform for stays, events and activities in Zambia. Independent accommodation providers, event organisers and activity operators (“Partners”) ordinarily provide the underlying experiences. ODINI does not provide transport.",
-      "Some platform features may be in testing or unavailable. Descriptions of future AI concierge, verification or safety functionality must not be presented as active until implemented.",
+    blocks: [
+      "ODINI is a discovery platform for stays, events and activities in Zambia. The experiences are provided by independent accommodation providers, event organisers and activity operators (“Partners”), not by ODINI. ODINI does not provide transport.",
+      "We are still adding features. Some parts of the platform may be in testing or temporarily unavailable.",
+    ],
+  },
+  {
+    title: "How bookings and payments work today",
+    blocks: [
+      "ODINI does not accept or process any payments. We do not take card, mobile money or any other payment through the platform, and we never hold your money.",
+      "When you book a listing, this is what happens:",
+      {
+        steps: [
+          "You choose a listing and send a booking request on ODINI.",
+          "ODINI opens a WhatsApp chat between you and the Partner who owns the listing, with your request details.",
+          "You and the Partner confirm availability, the final price and how you will pay, directly on WhatsApp.",
+          "Your booking is confirmed only when the Partner confirms it to you.",
+        ],
+      },
+      "Any payment you make goes straight to the Partner, using the method you agree with them. The agreement for the experience, including payment, is between you and the Partner. ODINI is not a party to that payment and cannot refund it.",
+      "Before paying, check that you are talking to the business named on the listing. Never send money to a number or account you have not confirmed with the Partner. If something seems wrong, contact us before paying.",
+      "If ODINI starts taking payments on the platform, we will update these Terms and show the payment terms at checkout before you pay.",
     ],
   },
   {
     title: "Eligibility and accounts",
-    paragraphs: [
-      "You must be legally capable of entering into the relevant transaction, or have appropriate parent/guardian authorisation where lawful. Partners must have authority to act for their business. You must provide accurate details, protect account credentials and promptly report suspected unauthorised access.",
-      "We may suspend accounts for fraud, serious misuse, legal requirements or security risks, subject to applicable law and fair review where appropriate.",
+    blocks: [
+      "You must be at least 18 years old to create an account or make a booking request. A parent or guardian must make bookings for anyone under 18. Partners must list in their own name, or have authority to act for the business or group they list for.",
+      "You must give accurate details, keep your login safe and tell us promptly if you think someone else has used your account. We may suspend an account for fraud, serious misuse, security risks or legal reasons. Where appropriate, we will tell you why and give you a chance to respond.",
     ],
   },
   {
-    title: "Listings, availability and Partner obligations",
-    paragraphs: [
-      "Partners are responsible for the accuracy of listing descriptions, dates, prices, capacity, eligibility rules, venue details, licences and permits, safety arrangements and delivery of their services. ODINI may review, request evidence for, reject or remove listings.",
-      "Partners must not post misleading, unlawful, discriminatory or unsafe offerings, counterfeit tickets or content infringing third-party rights. Any verification indicator reflects only checks actually performed and is not a guarantee of safety or quality.",
+    title: "Listings and Partner obligations",
+    blocks: [
+      "Partners are responsible for their listings and the services they provide. This covers descriptions, dates, prices, capacity, eligibility rules, venue details, licences and permits, safety arrangements, and replying to booking requests on WhatsApp.",
+      "Partners must not post misleading, unlawful, discriminatory or unsafe offerings, fake tickets, or content that infringes anyone else's rights. ODINI may review listings, ask for evidence, and reject or remove listings.",
+      "A verification badge, where shown, reflects only the checks we actually carried out. It is not a guarantee of safety or quality. ODINI does not currently check Partners' identity, licences or listings before they are published.",
     ],
   },
   {
-    title: "Booking process and contract",
-    paragraphs: [
-      "Before checkout, users should be able to review the listing, dates, quantities, full payable amount, relevant restrictions and cancellation terms, and correct errors. A booking request is not confirmed merely because a payment method is selected.",
-      "A confirmed booking requires the applicable provider acceptance and/or verified successful payment as described at checkout. We will issue a booking reference or confirmation after the required steps complete. Partners must honour valid confirmed bookings subject to disclosed restrictions and applicable law.",
+    title: "Prices and fees",
+    blocks: [
+      "Prices on listings are set by Partners and shown in Zambian kwacha (ZMW) unless stated otherwise. A listed price is a guide. The final price is the one the Partner confirms to you on WhatsApp before you pay.",
+      "ODINI does not charge you any fee for browsing or sending a booking request. Partners may pay ODINI under a separate Partner agreement. That does not add any charge to your booking.",
     ],
   },
   {
-    title: "Prices, fees and payments",
-    paragraphs: [
-      "Prices will be shown in Zambian kwacha (ZMW) unless otherwise indicated. The checkout will disclose the total price, taxes and applicable service or processing fees before payment.",
-      "ODINI may charge Partners commissions or ticketing fees under separate written Partner terms. Proposed current commercial structure: 8% on event ticketing and 10% on stays and activities, subject to final approval and any disclosed changes. These are Partner-facing terms, not an undisclosed consumer surcharge.",
-      "Payments may be handled by authorised third-party processors, including mobile money and card providers when enabled. No booking may be marked paid until payment is verified. ODINI will provide the applicable processor disclosures before launch.",
-    ],
-  },
-  {
-    title: "Cancellations, refunds and rescheduling",
-    paragraphs: [
-      "Each listing must display its applicable cancellation and refund conditions before purchase, together with the identity of the responsible provider and a support route. These conditions remain subject to mandatory consumer rights under Zambian law.",
-      "If a Partner cancels, substantially changes or cannot deliver a confirmed service, the Partner and ODINI will cooperate to provide legally required remedies, which may include refunds or alternatives accepted by the customer. No blanket “all sales final” statement overrides mandatory rights.",
-      "Refund processing method, time frames, allocation of processing fees, no-show treatment and chargeback responsibilities require an approved ODINI Refund Policy and Partner Agreement before live payments.",
+    title: "Cancellations and refunds",
+    blocks: [
+      "Each Partner sets its own cancellation and refund conditions. Partners should show these on the listing or tell you before you pay. Ask the Partner if they are not clear.",
+      "Because payment goes directly to the Partner, any refund must come from the Partner. If a Partner cancels, changes or cannot deliver a confirmed booking, contact the Partner first. If you cannot resolve it, contact ODINI and we will follow up with the Partner and help where we can.",
+      "Nothing in these Terms removes the rights you have under Zambian consumer protection law.",
     ],
   },
   {
     title: "Events and admission",
-    paragraphs: [
-      "Event organisers are responsible for event licences, lawful capacity, admission rules, venue safety, scheduling, performer and attendee communications, and ticket validation. Users must comply with reasonable venue rules and applicable law.",
-      "Age restrictions, accessibility information and material attendance conditions must be disclosed on the event listing.",
+    blocks: [
+      "Event organisers are responsible for event licences, lawful capacity, admission rules, venue safety, scheduling, communication with attendees, and checking tickets at the door. Age limits, accessibility information and important entry conditions must be shown on the event listing.",
+      "Attendees must follow reasonable venue rules and the law.",
     ],
   },
   {
     title: "Stays and activities",
-    paragraphs: [
-      "Accommodation Partners must disclose check-in/check-out times, occupancy limits, house rules, mandatory charges and cancellation terms. Activity Partners must describe prerequisites, accessibility, scheduling, safety guidance and any material restrictions.",
-      "Users must provide accurate participant details and follow reasonable, lawful safety instructions. Nothing in these Terms excludes liability that cannot lawfully be excluded.",
+    blocks: [
+      "Accommodation Partners must disclose check-in and check-out times, maximum guests, house rules, any extra charges, and cancellation terms. Activity Partners must describe requirements, accessibility, schedules, safety guidance and any important restrictions.",
+      "Guests and participants must give accurate details and follow reasonable, lawful safety instructions.",
     ],
   },
   {
     title: "Content and acceptable use",
-    paragraphs: [
-      "Users and Partners retain ownership of content they submit, but grant ODINI a limited, non-exclusive licence to host, display and process that content to operate and promote the relevant listing or platform, subject to privacy law.",
-      "Do not upload unlawful, deceptive, infringing or malicious content; scrape protected information; interfere with security; impersonate others; or manipulate bookings, reviews, referrals or payouts.",
+    blocks: [
+      "You keep ownership of the content you upload, such as photos and descriptions. You give ODINI a limited, non-exclusive licence to host, display and process it to run and promote your listing and the platform, in line with privacy law.",
+      "You must not upload unlawful, deceptive, infringing or harmful content, scrape the platform, interfere with its security, impersonate others, or manipulate bookings, reviews or referrals.",
     ],
   },
   {
-    title: "Recommendations and AI",
-    paragraphs: [
-      "Search rankings and recommendations may reflect relevance, availability, preferences and other disclosed signals. They are suggestions, not guarantees. Any AI-generated information should be checked against Partner details before purchase.",
-      "If third-party AI features are activated, ODINI will publish additional notices covering relevant inputs, processing and limitations. Do not submit another person’s sensitive information to optional AI tools.",
+    title: "Search results and recommendations",
+    blocks: [
+      "Search results and suggested listings may be ordered by relevance, availability, your preferences and similar factors. They are suggestions, not guarantees. Always check the listing details with the Partner before you pay.",
     ],
   },
   {
     title: "Communications and privacy",
-    paragraphs: [
-      "Transactional messages may be sent to manage bookings, security and service changes. Promotional communications will follow applicable consent and opt-out requirements. Personal information is handled under ODINI’s Privacy Policy.",
+    blocks: [
+      "We may send you messages about your booking requests, account security and changes to the service. We send marketing messages only where the law allows, and you can opt out at any time.",
+      "When you send a booking request, we share the details needed for the booking, such as your name, phone number and booking details, with the Partner through WhatsApp. WhatsApp's own terms and privacy policy apply to your chats there. Our Privacy Policy explains how we handle your personal information.",
     ],
   },
   {
     title: "Service availability and changes",
-    paragraphs: [
-      "We may maintain, update or temporarily interrupt the platform. We will take reasonable steps to address errors and communicate material changes. We do not guarantee uninterrupted access.",
+    blocks: [
+      "We may maintain, update or temporarily pause the platform. We will take reasonable steps to fix errors and tell you about important changes. We cannot guarantee the platform will always be available.",
     ],
   },
   {
     title: "Responsibility and liability",
-    paragraphs: [
-      "Partners are responsible for the services they supply, while ODINI remains responsible for its own conduct and obligations under applicable law. Nothing in these Terms excludes liability for fraud, wilful misconduct, or rights that cannot lawfully be excluded.",
-      "Any limitation of liability, indemnity or allocation of chargeback risk must be separately reviewed by Zambia-qualified counsel and must not override mandatory consumer protection law. No arbitrary monetary liability cap is adopted in this draft.",
+    blocks: [
+      "Partners are responsible for the experiences they provide and for any payments they receive from you. ODINI is responsible for running the platform and for its own conduct under applicable law.",
+      "Because ODINI does not receive or handle your payment, ODINI is not responsible for payments made to Partners or for refunding them. Nothing in these Terms excludes liability for fraud, wilful misconduct, or anything that cannot lawfully be excluded under Zambian law.",
     ],
   },
   {
-    title: "Complaints and dispute resolution",
-    paragraphs: [
-      "Contact odinizambia@gmail.com with your booking reference and details of the problem. We will acknowledge complaints and seek resolution with the relevant Partner.",
-      "These Terms are governed by the laws of Zambia, subject to any mandatory rights or jurisdictional rules. Parties may seek appropriate remedies through competent Zambian authorities and courts.",
+    title: "Complaints and disputes",
+    blocks: [
+      "Email odinizambia@gmail.com with the listing name, the date of your request and details of the problem. We will acknowledge your complaint within 2 business days and work with the Partner to try to resolve it.",
+      "These Terms are governed by the laws of Zambia. You may also seek remedies through the competent Zambian authorities and courts.",
     ],
   },
   {
-    title: "Changes and termination",
-    paragraphs: [
-      "We may update these Terms prospectively, with appropriate notice for material changes. The version applicable to a completed transaction will remain available where required. You may request account closure, subject to unsettled transactions and lawful recordkeeping.",
+    title: "Changes to these Terms and closing your account",
+    blocks: [
+      "We may update these Terms from time to time. Changes apply from the date they are posted and do not affect bookings already made. We will give notice of important changes.",
+      "You can ask us to close your account at any time. We may keep some records where the law requires it.",
     ],
   },
   {
-    title: "Contact and related documents",
-    paragraphs: [
-      "ODINI Technologies Limited — Plot 2786, Off Airport Road, Meanwood Ndeke, Lusaka, Lusaka Province, Zambia, odinizambia@gmail.com, +260 967 047 847 / +260 778 002 538.",
-      "Related documents to finalise: Privacy Policy; Refund & Cancellation Policy; Event Organizer / Business Partner Agreement; Payment & Payout Terms; Cookie Notice (if applicable).",
+    title: "Contact us",
+    blocks: [
+      "ODINI Technologies Limited, Plot 2786, Off Airport Road, Meanwood Ndeke, Lusaka, Lusaka Province, Zambia.",
+      "Email: odinizambia@gmail.com. Phone: +260 967 047 847 / +260 778 002 538.",
     ],
   },
 ]
 
-// Public page (outside /user) so people can read it before they sign up.
+function withPrivacyLink(text: string) {
+  const parts = text.split("Privacy Policy")
+
+  return parts.map((part, i) => (
+    <span key={i}>
+      {part}
+      {i < parts.length - 1 && (
+        <Link
+          href="/privacy"
+          className="font-semibold text-[#FF8CA5] underline-offset-4 hover:text-white hover:underline"
+        >
+          Privacy Policy
+        </Link>
+      )}
+    </span>
+  ))
+}
+
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-gray-50">
-      {/* Header band */}
-      <section className="bg-[#7A1F2B]">
-        <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <main className="min-h-screen bg-black text-white">
+      {/* Header */}
+      <header className="relative overflow-hidden border-b border-white/10 bg-black">
+        <div className="pointer-events-none absolute -right-24 -top-28 size-80 rounded-full bg-[#E8365D]/10 blur-3xl" />
+
+        <div className="relative mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#F7EDEF]/80 hover:text-white"
+            className="inline-flex items-center gap-2 text-sm font-medium text-white/60 transition hover:text-[#FF8CA5]"
           >
             <ArrowLeft size={16} />
-            Back
+            Back to home
           </Link>
 
-          <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-[#F7EDEF]/80">
-            ODINI
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <div className="mt-10 flex items-center gap-3">
+            <div className="flex size-11 items-center justify-center rounded-xl border border-[#E8365D]/25 bg-[#E8365D]/10">
+              <ShieldCheck size={22} className="text-[#FF8CA5]" />
+            </div>
+            <p className="text-sm font-bold tracking-[0.2em] text-[#FF8CA5]">
+              ODINI
+            </p>
+          </div>
+
+          <h1 className="mt-5 text-3xl font-black tracking-tight sm:text-5xl">
             Terms and Conditions
           </h1>
-          <p className="mt-3 text-[#F7EDEF]/90">
-            Rules for using the ODINI platform and booking experiences
-          </p>
-          <p className="mt-4 text-sm text-[#F7EDEF]/70">
-            Effective date: {EFFECTIVE_DATE} &nbsp;|&nbsp; Last updated: {LAST_UPDATED}
-          </p>
-        </div>
-      </section>
 
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-        {/* Draft notice */}
-        <div className="rounded-xl border border-[#D4A64A]/40 bg-[#D4A64A]/10 px-4 py-3 text-sm text-gray-700">
-          <strong className="font-semibold text-gray-900">Draft:</strong> these terms are under
-          legal and operational review and may change before ODINI launches publicly.
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-white/60 sm:text-base">
+            Rules for using the ODINI platform to find stays, events and activities in Zambia.
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-white/40">
+            <span>Effective date: {EFFECTIVE_DATE}</span>
+            <span>Last updated: {LAST_UPDATED}</span>
+          </div>
+        </div>
+      </header>
+
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+        {/* Summary */}
+        <div className="rounded-2xl border border-[#E8365D]/20 bg-[#E8365D]/[0.07] p-5 sm:p-6">
+          <div className="flex items-start gap-3">
+            <ShieldCheck className="mt-0.5 shrink-0 text-[#FF8CA5]" size={20} />
+            <div>
+              <h2 className="font-bold text-white">The essentials</h2>
+              <p className="mt-2 text-sm leading-7 text-white/65">
+                {SUMMARY}
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* Contents */}
         <nav
           aria-label="Contents"
-          className="mt-8 rounded-2xl border border-[#7A1F2B]/15 bg-white p-6 shadow-sm"
+          className="mt-8 rounded-2xl border border-white/10 bg-[#101010] p-5 sm:p-7"
         >
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-[#7A1F2B]">
-            Contents
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#FF8CA5]">
+            On this page
+          </p>
+
+          <h2 className="mt-2 text-xl font-bold text-white">
+            Table of contents
           </h2>
-          <ol className="mt-3 grid gap-1.5 text-sm sm:grid-cols-2">
+
+          <ol className="mt-5 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
             {SECTIONS.map((section, i) => (
               <li key={section.title}>
-                <a href={`#section-${i + 1}`} className="text-gray-600 hover:text-[#7A1F2B]">
-                  {i + 1}. {section.title}
+                <a
+                  href={`#section-${i + 1}`}
+                  className="group flex items-start gap-3 text-white/55 transition hover:text-white"
+                >
+                  <span className="font-semibold tabular-nums text-[#FF8CA5]">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="group-hover:underline group-hover:decoration-[#E8365D] group-hover:underline-offset-4">
+                    {section.title}
+                  </span>
                 </a>
               </li>
             ))}
           </ol>
         </nav>
 
-        {/* Sections */}
-        <div className="mt-8 space-y-8 rounded-2xl bg-white p-6 shadow-sm sm:p-10">
+        {/* Terms sections */}
+        <div className="mt-8 divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-[#101010] px-5 sm:px-8">
           {SECTIONS.map((section, i) => (
-            <section key={section.title} id={`section-${i + 1}`} className="scroll-mt-24">
-              <h2 className="text-lg font-semibold text-gray-900">
-                <span className="text-[#7A1F2B]">{i + 1}.</span> {section.title}
-              </h2>
-              <div className="mt-3 space-y-3">
-                {section.paragraphs.map((p, j) => (
-                  <p key={j} className="leading-7 text-gray-600">
-                    {p}
-                  </p>
-                ))}
+            <section
+              key={section.title}
+              id={`section-${i + 1}`}
+              className="scroll-mt-24 py-7 sm:py-9"
+            >
+              <div className="flex items-start gap-4">
+                <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#E8365D]/10 text-sm font-bold text-[#FF8CA5]">
+                  {i + 1}
+                </span>
+
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-lg font-bold tracking-tight text-white sm:text-xl">
+                    {section.title}
+                  </h2>
+
+                  <div className="mt-4 space-y-4">
+                    {section.blocks.map((block, j) =>
+                      typeof block === "string" ? (
+                        <p
+                          key={j}
+                          className="text-sm leading-8 text-white/60 sm:text-[15px]"
+                        >
+                          {withPrivacyLink(block)}
+                        </p>
+                      ) : (
+                        <ol
+                          key={j}
+                          className="space-y-3 pl-5 text-sm leading-7 text-white/65 marker:font-semibold marker:text-[#FF8CA5] sm:text-[15px]"
+                        >
+                          {block.steps.map((step) => (
+                            <li key={step} className="pl-2">
+                              {step}
+                            </li>
+                          ))}
+                        </ol>
+                      )
+                    )}
+                  </div>
+                </div>
               </div>
             </section>
           ))}
         </div>
+
+        {/* Footer */}
+        <footer className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-7 text-sm sm:flex-row sm:items-center sm:justify-between">
+          <Link
+            href="/"
+            className="font-bold tracking-wide text-white transition hover:text-[#FF8CA5]"
+          >
+            ODINI<span className="text-[#E8365D]">.</span>
+          </Link>
+
+          <div className="flex flex-wrap gap-5 text-white/45">
+            <Link href="/privacy" className="transition hover:text-[#FF8CA5]">
+              Privacy Policy
+            </Link>
+            <Link href="/explore" className="transition hover:text-[#FF8CA5]">
+              Explore
+            </Link>
+            <Link href="/" className="transition hover:text-[#FF8CA5]">
+              Home
+            </Link>
+          </div>
+        </footer>
       </div>
     </main>
   )
